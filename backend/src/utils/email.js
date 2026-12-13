@@ -40,7 +40,7 @@ const sendEnrollmentConfirmation = async (userEmail, userName, courseName, amoun
             from: `"JetVau Aerospace" <${fromEmail}>`,
             to: userEmail,
             // Subject is plain text, but strip newlines so it can't inject headers
-            subject: `Enrollment confirmed: ${String(courseName).replace(/[\r\n]+/g, " ")}`,
+            subject: `Registration confirmed: ${String(courseName).replace(/[\r\n]+/g, " ")}`,
             html: `
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 0;">
                     <div style="background: #0F172A; color: white; padding: 32px; text-align: center;">
@@ -51,7 +51,7 @@ const sendEnrollmentConfirmation = async (userEmail, userName, courseName, amoun
                     <div style="padding: 32px; background: white;">
                         <h2 style="color: #0F172A; margin-top: 0;">Welcome aboard, ${safeName}</h2>
                         <p style="color: #475569; line-height: 1.6;">
-                            Your enrollment for <strong>${safeCourse}</strong> is confirmed.
+                            Your registration for <strong>${safeCourse}</strong> is confirmed.
                         </p>
 
                         <div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0;">
@@ -61,7 +61,7 @@ const sendEnrollmentConfirmation = async (userEmail, userName, courseName, amoun
                                     <td style="padding: 8px 0; text-align: right; font-weight: 600; color: #0F172A;">${safeCourse}</td>
                                 </tr>
                                 <tr>
-                                    <td style="padding: 8px 0; color: #64748b;">Amount paid</td>
+                                    <td style="padding: 8px 0; color: #64748b;">Registration fee paid</td>
                                     <td style="padding: 8px 0; text-align: right; font-weight: 600; color: #0F172A;">₹${displayAmount}</td>
                                 </tr>
                                 <tr>
@@ -74,7 +74,7 @@ const sendEnrollmentConfirmation = async (userEmail, userName, courseName, amoun
                         </div>
 
                         <p style="color: #475569; line-height: 1.6;">
-                            Our team will contact you with batch details and the training schedule.
+                            Our team will contact you with batch details, the training schedule and the balance fee. EMI options are available.
                             If you have questions, reply to this email.
                         </p>
                     </div>

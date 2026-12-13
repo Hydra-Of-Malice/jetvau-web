@@ -1,4 +1,4 @@
-import { COMPANY_INFO } from "@/lib/constants";
+import { COMPANY_INFO, PHONE_HREF } from "@/lib/constants";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function TermsPage() {
 
             <div className="prose prose-gray max-w-none space-y-6">
                 <p className="text-gray-600 leading-relaxed">
-                    Last updated: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+                    Last updated: 13 December 2026
                 </p>
 
                 <section>
@@ -44,13 +44,14 @@ export default function TermsPage() {
 
                 <section>
                     <h2 className="text-xl font-semibold text-gray-800 mb-3">
-                        3. Enrollment &amp; Payment
+                        3. Registration &amp; Payment
                     </h2>
                     <p className="text-gray-600 leading-relaxed">
-                        Enrollment is confirmed only upon receipt of full payment. All fees
-                        are quoted in Indian Rupees (INR) and are inclusive of applicable
-                        taxes unless stated otherwise. Payment can be made through our
-                        secure online payment gateway powered by Razorpay.
+                        A seat is reserved when the registration fee is paid, and
+                        registration is confirmed only on receipt of that fee. The remaining
+                        course fee is paid as agreed with {COMPANY_INFO.name} before training
+                        begins. EMI options are available. All fees are in Indian Rupees
+                        (INR). Online payments are processed by Razorpay.
                     </p>
                 </section>
 
@@ -59,11 +60,10 @@ export default function TermsPage() {
                         4. Cancellation &amp; Refund Policy
                     </h2>
                     <p className="text-gray-600 leading-relaxed">
-                        Cancellations made 7 or more days before the course start date are
-                        eligible for a full refund minus processing fees. Cancellations made
-                        within 7 days of the course start date may be eligible for a 50%
-                        refund, subject to review. No refunds will be issued after the course
-                        has commenced.
+                        Refunds are subject to the approval of the company. The candidature
+                        will be cancelled, and the fee will not be refunded, in case of
+                        misbehavior, absence, or not paying the agreed amount before training
+                        begins.
                     </p>
                 </section>
 
@@ -106,7 +106,7 @@ export default function TermsPage() {
                         </a>{" "}
                         or call us at{" "}
                         <a
-                            href={`tel:${COMPANY_INFO.phone}`}
+                            href={PHONE_HREF}
                             className="text-[var(--color-secondary)] hover:underline"
                         >
                             {COMPANY_INFO.phone}

@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
+import { useLang } from "@/contexts/LanguageContext";
 
 interface Course {
     _id: string;
@@ -14,14 +15,13 @@ interface Course {
     title: string;
     category: string;
     duration: string;
-    displayPrice: string;
-    originalPrice?: string;
     image: string;
     features: string[];
 }
 
 export function FeaturedCourses() {
     const { user, token } = useAuth();
+    const { lang, tr } = useLang();
     const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set());
     const [courses, setCourses] = useState<Course[]>([]);
     const [loading, setLoading] = useState(true);
@@ -54,17 +54,24 @@ export function FeaturedCourses() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                     <div className="space-y-2 max-w-2xl">
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-                            Industry-ready <span className="text-secondary">drone training</span>
+                            {lang === "hi" ? (
+                                <>इंडस्ट्री के लिए तैयार <span className="text-secondary">ड्रोन ट्रेनिंग</span></>
+                            ) : (
+                                <>Industry-ready <span className="text-secondary">drone training</span></>
+                            )}
                         </h2>
                         <p className="text-slate-600 text-lg">
-                            Authorized training for the Small Category Remote Pilot Certificate (RPC) and specialized operational courses.
+                            {tr(
+                                "Authorized training for the Small Category Remote Pilot Certificate (RPC) and specialized operational courses.",
+                                "स्मॉल कैटेगरी रिमोट पायलट सर्टिफिकेट (RPC) और विशेष ऑपरेशनल कोर्स की अधिकृत ट्रेनिंग।"
+                            )}
                         </p>
                     </div>
                     <Link
                         href="/courses"
                         className="flex items-center gap-2 font-semibold text-primary hover:text-secondary transition-colors"
                     >
-                        View all programs <ArrowRight size={20} aria-hidden="true" />
+                        {tr("View all programs", "सभी प्रोग्राम देखें")} <ArrowRight size={20} aria-hidden="true" />
                     </Link>
                 </div>
 
@@ -74,7 +81,7 @@ export function FeaturedCourses() {
                     </div>
                 ) : courses.length === 0 ? (
                     <div className="text-center py-16">
-                        <p className="text-slate-500 text-lg">New courses are coming soon</p>
+                        <p className="text-slate-500 text-lg">{tr("New courses are coming soon", "नए कोर्स जल्द आ रहे हैं")}</p>
                     </div>
                 ) : (
                     <div>
@@ -92,8 +99,6 @@ export function FeaturedCourses() {
                                         title={course.title}
                                         category={course.category}
                                         duration={course.duration}
-                                        price={course.displayPrice}
-                                        originalPrice={course.originalPrice}
                                         image={course.image}
                                         features={course.features}
                                         isEnrolled={enrolledCourseIds.has(course._id)}
@@ -107,7 +112,7 @@ export function FeaturedCourses() {
                                     href="/courses"
                                     className="inline-flex items-center gap-2 bg-secondary text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-orange-700 transition-colors shadow-sm"
                                 >
-                                    View all programs <ArrowRight size={20} aria-hidden="true" />
+                                    {tr("View all programs", "सभी प्रोग्राम देखें")} <ArrowRight size={20} aria-hidden="true" />
                                 </Link>
                             </div>
                         )}

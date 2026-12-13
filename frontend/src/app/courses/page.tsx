@@ -5,6 +5,8 @@ import { CourseCard } from "@/components/ui/CourseCard";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
+import { useLang } from "@/contexts/LanguageContext";
+import { EMI_NOTE, EMI_NOTE_HI } from "@/lib/constants";
 
 interface Course {
     _id: string;
@@ -12,14 +14,13 @@ interface Course {
     title: string;
     category: string;
     duration: string;
-    displayPrice: string;
-    originalPrice?: string;
     image: string;
     features: string[];
 }
 
 export default function CoursesPage() {
     const { user, token } = useAuth();
+    const { tr } = useLang();
     const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set());
     const [courses, setCourses] = useState<Course[]>([]);
     const [loading, setLoading] = useState(true);
@@ -50,9 +51,15 @@ export default function CoursesPage() {
         <div className="min-h-screen bg-slate-50 pt-24 pb-16">
             <div className="container">
                 <div className="max-w-3xl mx-auto text-center mb-12 px-4">
-                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our training programs</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{tr("Our training programs", "हमारे ट्रेनिंग प्रोग्राम")}</h1>
                     <p className="text-base md:text-lg text-slate-600">
-                        Choose the right path for your drone career. Whether you want to be a certified pilot or a specialized operator, we have the right course for you.
+                        {tr(
+                            "Choose the right path for your drone career. Whether you want to be a certified pilot or a specialized operator, we have the right course for you.",
+                            "अपने ड्रोन करियर के लिए सही राह चुनें। चाहे आप प्रमाणित पायलट बनना चाहते हों या विशेष ऑपरेटर, आपके लिए सही कोर्स यहां है।"
+                        )}
+                    </p>
+                    <p className="mt-3 text-sm font-medium text-secondary">
+                        {tr(`${EMI_NOTE}. Contact us for the latest prices.`, `${EMI_NOTE_HI}। ताज़ा कीमत के लिए हमसे संपर्क करें।`)}
                     </p>
                 </div>
 
@@ -62,7 +69,7 @@ export default function CoursesPage() {
                     </div>
                 ) : courses.length === 0 ? (
                     <div className="text-center py-16">
-                        <p className="text-slate-500 text-lg">No courses are open for enrollment right now. Check back soon or contact us.</p>
+                        <p className="text-slate-500 text-lg">{tr("No courses are open for enrollment right now. Check back soon or contact us.", "अभी कोई कोर्स नामांकन के लिए खुला नहीं है। जल्द दोबारा देखें या हमसे संपर्क करें।")}</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -73,8 +80,6 @@ export default function CoursesPage() {
                                 title={course.title}
                                 category={course.category}
                                 duration={course.duration}
-                                price={course.displayPrice}
-                                originalPrice={course.originalPrice}
                                 image={course.image}
                                 features={course.features}
                                 isEnrolled={enrolledCourseIds.has(course._id)}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SITE_URL } from "@/lib/constants";
 import Script from "next/script";
 
@@ -13,17 +14,37 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+// Inter has no Devanagari glyphs, so Hindi text falls back to this font
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-hindi",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Best Drone Training in Jabalpur | Remote Pilot License (RPC) | JetVau Aerospace",
-  description: "Join India's premier drone institute in Jabalpur, Madhya Pradesh. DGCA-approved Small RPC training. Start your career as a certified drone pilot today.",
-  keywords: ["Drone Training Jabalpur", "Remote Pilot License India", "Small RPC Certification", "Drone Course Madhya Pradesh", "DGCA Drone Training"],
+  title: "Best Drone Training in India | Jabalpur | JetVau Aerospace",
+  description: "Learn drone operations at a Govt (DGCA) authorized training center in Jabalpur, Madhya Pradesh. Remote Pilot Certificate (RPC), agriculture drone, FPV and drone building courses. जबलपुर में ड्रोन ट्रेनिंग।",
+  keywords: [
+    "Best drone training in India",
+    "Drone Training Jabalpur",
+    "Remote Pilot License India",
+    "Small RPC Certification",
+    "Drone Course Madhya Pradesh",
+    "DGCA Drone Training",
+    "Agriculture drone training",
+    "FPV drone training",
+    "भारत में सबसे अच्छी ड्रोन ट्रेनिंग",
+    "जबलपुर में ड्रोन ट्रेनिंग",
+    "ड्रोन पायलट कोर्स",
+    "ड्रोन उड़ाना सीखें",
+    "रिमोट पायलट सर्टिफिकेट",
+  ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
     title: "JetVau Aerospace - Drone Training Institute",
-    description: "Launch your career in aviation with our DGCA-approved drone pilot training.",
+    description: "A Govt (DGCA) authorized drone training center in Jabalpur. Start your career as a certified drone pilot.",
     siteName: "JetVau Aerospace",
   },
 };
@@ -36,16 +57,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col`}
+        className={`${inter.variable} ${notoDevanagari.variable} font-sans antialiased min-h-screen flex flex-col`}
       >
-        <AuthProvider>
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <FloatingContact />
-          <Footer />
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <Navbar />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <FloatingContact />
+            <Footer />
+          </AuthProvider>
+        </LanguageProvider>
         {/* Razorpay checkout is only needed when someone enrolls, so it loads after the page is interactive */}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       </body>

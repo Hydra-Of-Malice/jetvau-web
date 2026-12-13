@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, User, LogOut, BookOpen } from "lucide-react";
+import { Menu, X, User, LogOut, BookOpen, Languages } from "lucide-react";
 import { NAV_LINKS, COMPANY_INFO } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLang } from "@/contexts/LanguageContext";
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -17,6 +18,8 @@ export function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
     const { user, logout, isAuthenticated } = useAuth();
+    const { lang, setLang, tr } = useLang();
+    const toggleLang = () => setLang(lang === "hi" ? "en" : "hi");
 
     // Close menus when the route changes
     useEffect(() => {
@@ -73,9 +76,19 @@ export function Navbar() {
                                 pathname === link.href ? "text-secondary font-semibold" : "text-gray-600"
                             )}
                         >
-                            {link.name}
+                            {lang === "hi" ? link.hi : link.name}
                         </Link>
                     ))}
+
+                    <button
+                        type="button"
+                        onClick={toggleLang}
+                        aria-label={lang === "hi" ? "Switch to English" : "हिन्दी में देखें"}
+                        className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    >
+                        <Languages size={16} aria-hidden="true" />
+                        {lang === "hi" ? "English" : "हिन्दी"}
+                    </button>
 
                     {isAuthenticated ? (
                         <div className="relative" ref={menuRef}>
@@ -99,7 +112,7 @@ export function Navbar() {
                                     className="absolute right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50"
                                 >
                                     <div className="px-4 py-2 border-b border-gray-100 mb-1">
-                                        <p className="text-xs text-gray-500">Signed in as</p>
+                                        <p className="text-xs text-gray-500">{tr("Signed in as", "इस खाते से साइन इन")}</p>
                                         <p className="text-sm font-semibold text-gray-900 truncate">{user?.email}</p>
                                     </div>
                                     <Link
@@ -108,7 +121,7 @@ export function Navbar() {
                                         className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                                     >
                                         <User size={16} aria-hidden="true" />
-                                        My account
+                                        {tr("My account", "मेरा खाता")}
                                     </Link>
                                     <Link
                                         href="/my-courses"
@@ -116,7 +129,7 @@ export function Navbar() {
                                         className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                                     >
                                         <BookOpen size={16} aria-hidden="true" />
-                                        My courses
+                                        {tr("My courses", "मेरे कोर्स")}
                                     </Link>
                                     <div className="border-t border-gray-100 mt-1 pt-1">
                                         <button
@@ -126,7 +139,7 @@ export function Navbar() {
                                             className="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 w-full text-left transition-colors"
                                         >
                                             <LogOut size={16} aria-hidden="true" />
-                                            Sign out
+                                            {tr("Sign out", "साइन आउट")}
                                         </button>
                                     </div>
                                 </div>
@@ -138,10 +151,10 @@ export function Navbar() {
                                 href="/login"
                                 className="text-sm font-medium text-gray-600 hover:text-secondary transition-colors"
                             >
-                                Sign in
+                                {tr("Sign in", "साइन इन")}
                             </Link>
                             <Button variant="secondary" size="sm" asChild>
-                                <Link href="/register">Get started</Link>
+                                <Link href="/register">{tr("Get started", "शुरू करें")}</Link>
                             </Button>
                         </div>
                     )}
@@ -183,9 +196,18 @@ export function Navbar() {
                                         pathname === link.href ? "text-secondary" : "text-gray-600"
                                     )}
                                 >
-                                    {link.name}
+                                    {lang === "hi" ? link.hi : link.name}
                                 </Link>
                             ))}
+
+                            <button
+                                type="button"
+                                onClick={toggleLang}
+                                className="flex items-center gap-2 text-lg font-medium text-gray-600 hover:text-secondary"
+                            >
+                                <Languages size={20} aria-hidden="true" />
+                                {lang === "hi" ? "English" : "हिन्दी"}
+                            </button>
 
                             {isAuthenticated ? (
                                 <>
@@ -195,7 +217,7 @@ export function Navbar() {
                                         className="flex items-center gap-2 text-lg font-medium text-gray-600 hover:text-secondary"
                                     >
                                         <User size={20} aria-hidden="true" />
-                                        My account
+                                        {tr("My account", "मेरा खाता")}
                                     </Link>
                                     <Link
                                         href="/my-courses"
@@ -203,7 +225,7 @@ export function Navbar() {
                                         className="flex items-center gap-2 text-lg font-medium text-gray-600 hover:text-secondary"
                                     >
                                         <BookOpen size={20} aria-hidden="true" />
-                                        My courses
+                                        {tr("My courses", "मेरे कोर्स")}
                                     </Link>
                                     <div className="flex flex-col gap-4 mt-4">
                                         <div className="flex items-center gap-4 px-4 py-4 bg-gray-50 rounded-lg">
@@ -221,17 +243,17 @@ export function Navbar() {
                                             onClick={handleLogout}
                                         >
                                             <LogOut size={18} aria-hidden="true" />
-                                            Sign out
+                                            {tr("Sign out", "साइन आउट")}
                                         </Button>
                                     </div>
                                 </>
                             ) : (
                                 <div className="flex flex-col gap-4 mt-4">
                                     <Button variant="secondary" className="w-full" asChild>
-                                        <Link href="/register" onClick={() => setIsOpen(false)}>Get started</Link>
+                                        <Link href="/register" onClick={() => setIsOpen(false)}>{tr("Get started", "शुरू करें")}</Link>
                                     </Button>
                                     <Button variant="outline" className="w-full" asChild>
-                                        <Link href="/login" onClick={() => setIsOpen(false)}>Sign in</Link>
+                                        <Link href="/login" onClick={() => setIsOpen(false)}>{tr("Sign in", "साइन इन")}</Link>
                                     </Button>
                                 </div>
                             )}

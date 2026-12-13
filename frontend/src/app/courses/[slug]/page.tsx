@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { EnrollButton } from "@/components/ui/EnrollButton";
-import { Clock, IndianRupee, MapPin, CheckCircle, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
-import { COMPANY_INFO, PHONE_HREF } from "@/lib/constants";
+import { Clock, Tag, MapPin, CheckCircle, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { COMPANY_INFO, PHONE_HREF, PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI } from "@/lib/constants";
+import { useLang } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet, resolveApiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,8 +19,6 @@ interface Course {
     category: string;
     duration: string;
     price: number;
-    displayPrice: string;
-    originalPrice?: string;
     image: string;
     images?: string[];
     description: string;
@@ -31,6 +30,7 @@ export default function CourseDetailPage() {
     const params = useParams();
     const slug = params.slug as string;
     const { user, token } = useAuth();
+    const { tr } = useLang();
     const [course, setCourse] = useState<Course | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -83,14 +83,16 @@ export default function CourseDetailPage() {
     if (error || !course) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center">
-                <h1 className="text-3xl font-bold text-gray-900 mb-4">Course not found</h1>
-                <p className="text-gray-500 mb-6">The course you&apos;re looking for doesn&apos;t exist.</p>
+                <h1 className="text-3xl font-bold text-gray-900 mb-4">{tr("Course not found", "कोर्स नहीं मिला")}</h1>
+                <p className="text-gray-500 mb-6">{tr("The course you're looking for doesn't exist.", "आप जिस कोर्स को खोज रहे हैं वह मौजूद नहीं है।")}</p>
                 <Link href="/courses" className="text-secondary font-semibold hover:underline">
-                    Browse courses
+                    {tr("Browse courses", "कोर्स देखें")}
                 </Link>
             </div>
         );
     }
+
+    const registrationFee = `₹${(course.price / 100).toLocaleString("en-IN")}`;
 
     return (
         <div className="min-h-screen bg-slate-50 pb-20">
@@ -111,15 +113,12 @@ export default function CourseDetailPage() {
                                     <span>{course.duration}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <IndianRupee size={20} className="text-secondary" aria-hidden="true" />
-                                    <span>{course.displayPrice}</span>
-                                    {course.originalPrice && (
-                                        <span className="line-through text-slate-500 text-sm">{course.originalPrice}</span>
-                                    )}
+                                    <Tag size={20} className="text-secondary" aria-hidden="true" />
+                                    <span>{tr(PRICE_LABEL, PRICE_LABEL_HI)}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <MapPin size={20} className="text-secondary" aria-hidden="true" />
-                                    <span>On-site, Jabalpur</span>
+                                    <span>{tr("On-site, Jabalpur", "ऑन-साइट, जबलपुर")}</span>
                                 </div>
                             </div>
                         </div>
@@ -195,8 +194,9 @@ export default function CourseDetailPage() {
                     <div className="lg:col-span-2 space-y-12">
 
                         {/* Overview */}
+                        {course.features && course.features.length > 0 && (
                         <section className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-6">What you will learn</h2>
+                            <h2 className="text-2xl font-bold text-slate-900 mb-6">{tr("What you will learn", "आप क्या सीखेंगे")}</h2>
                             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {course.features.map((feat, idx) => (
                                     <li key={idx} className="flex items-start gap-3">
@@ -206,11 +206,12 @@ export default function CourseDetailPage() {
                                 ))}
                             </ul>
                         </section>
+                        )}
 
                         {/* Curriculum from DB */}
                         {course.syllabus && course.syllabus.length > 0 && (
                             <section>
-                                <h2 className="text-2xl font-bold text-slate-900 mb-6">Course syllabus</h2>
+                                <h2 className="text-2xl font-bold text-slate-900 mb-6">{tr("Course syllabus", "कोर्स का पाठ्यक्रम")}</h2>
                                 <div className="space-y-4">
                                     {course.syllabus.map((item, idx) => (
                                         <div key={idx} className="bg-white p-6 rounded-xl border border-slate-200">
@@ -227,28 +228,37 @@ export default function CourseDetailPage() {
                     {/* Sidebar */}
                     <div className="lg:col-span-1">
                         <div className="sticky top-24 bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
-                            <h3 className="text-xl font-bold mb-4">Secure your seat</h3>
-                            <p className="text-sm text-slate-500 mb-6">
-                                Seats are limited in each batch. Ask our admissions team about upcoming batch dates.
+                            <h3 className="text-xl font-bold mb-4">{tr("Secure your seat", "अपनी सीट सुरक्षित करें")}</h3>
+                            <p className="text-sm text-slate-500 mb-4">
+                                {tr(
+                                    "Seats are limited in each batch. Ask our admissions team about upcoming batch dates.",
+                                    "हर बैच में सीटें सीमित हैं। आने वाले बैच की तारीखों के लिए हमारी एडमिशन टीम से पूछें।"
+                                )}
+                            </p>
+                            <p className="text-sm text-slate-600 mb-6">
+                                {tr(
+                                    `Pay the ${registrationFee} registration fee online to reserve your seat. The balance is paid as agreed with admissions. ${EMI_NOTE}.`,
+                                    `सीट पक्की करने के लिए ${registrationFee} का पंजीकरण शुल्क ऑनलाइन जमा करें। शेष फीस एडमिशन टीम के साथ तय अनुसार जमा करें। ${EMI_NOTE_HI}।`
+                                )}
                             </p>
 
                             <div className="space-y-4">
                                 <EnrollButton
                                     courseId={course._id}
                                     courseName={course.title}
-                                    coursePrice={course.displayPrice}
+                                    registrationFee={registrationFee}
                                     isEnrolled={isEnrolled}
                                 />
                                 <Button variant="outline" className="w-full" asChild>
                                     <Link href="/contact">
-                                        Have questions? Contact us
+                                        {tr("Have questions? Contact us", "कोई सवाल है? हमसे संपर्क करें")}
                                     </Link>
                                 </Button>
                             </div>
 
                             <div className="mt-6 pt-6 border-t border-slate-100">
-                                <h4 className="font-semibold mb-2">Need help?</h4>
-                                <p className="text-sm text-slate-500 mb-2">Call our admissions team</p>
+                                <h4 className="font-semibold mb-2">{tr("Need help?", "मदद चाहिए?")}</h4>
+                                <p className="text-sm text-slate-500 mb-2">{tr("Call our admissions team", "हमारी एडमिशन टीम को कॉल करें")}</p>
                                 <a href={PHONE_HREF} className="text-secondary font-bold hover:underline">
                                     {COMPANY_INFO.phone}
                                 </a>

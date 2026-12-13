@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiPost } from "@/lib/api";
+import { useLang } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/Button";
 import { ShieldCheck, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 
@@ -16,7 +17,8 @@ declare global {
 interface EnrollButtonProps {
     courseId: string;
     courseName: string;
-    coursePrice: string;
+    /** Registration fee shown on the button, for example "₹2,000". */
+    registrationFee: string;
     isEnrolled?: boolean;
 }
 
@@ -26,7 +28,8 @@ interface RazorpayResponse {
     razorpay_signature: string;
 }
 
-export function EnrollButton({ courseId, courseName, coursePrice, isEnrolled }: EnrollButtonProps) {
+export function EnrollButton({ courseId, courseName, registrationFee, isEnrolled }: EnrollButtonProps) {
+    const { tr } = useLang();
     const { user, token, isAuthenticated } = useAuth();
     const router = useRouter();
     const pathname = usePathname();
@@ -43,7 +46,7 @@ export function EnrollButton({ courseId, courseName, coursePrice, isEnrolled }: 
         }
 
         if (typeof window === "undefined" || !window.Razorpay) {
-            setError("The payment window is still loading. Please try again in a moment.");
+            setError(tr("The payment window is still loading. Please try again in a moment.", "पेमेंट विंडो अभी लोड हो रही है। कृपया कुछ क्षण बाद दोबारा प्रयास करें।"));
             return;
         }
 
@@ -57,7 +60,7 @@ export function EnrollButton({ courseId, courseName, coursePrice, isEnrolled }: 
                 amount: data.order.amount,
                 currency: data.order.currency,
                 name: "JetVau Aerospace",
-                description: `Enrollment: ${courseName}`,
+                description: `Registration: ${courseName}`,
                 order_id: data.order.id,
                 prefill: {
                     name: user?.name,
@@ -108,7 +111,7 @@ export function EnrollButton({ courseId, courseName, coursePrice, isEnrolled }: 
         return (
             <div className="w-full flex items-center justify-center gap-2 text-lg h-12 bg-green-600 text-white rounded-lg font-semibold cursor-default shadow-sm">
                 <CheckCircle size={20} aria-hidden="true" />
-                Enrolled
+                {tr("Enrolled", "नामांकित")}
             </div>
         );
     }
@@ -126,7 +129,7 @@ export function EnrollButton({ courseId, courseName, coursePrice, isEnrolled }: 
                 ) : (
                     <>
                         <ShieldCheck size={18} className="mr-2" aria-hidden="true" />
-                        Enroll now, {coursePrice}
+                        {tr("Register now", "अभी रजिस्टर करें")}, {registrationFee}
                     </>
                 )}
             </Button>

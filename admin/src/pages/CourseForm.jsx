@@ -249,24 +249,24 @@ export default function CourseForm() {
                         />
                     </div>
                     <div>
-                        <label htmlFor="course-price" className="block text-sm font-medium text-slate-700 mb-1.5">Price (₹) *</label>
+                        <label htmlFor="course-price" className="block text-sm font-medium text-slate-700 mb-1.5">Registration fee (₹) *</label>
                         <input
                             id="course-price"
                             type="number" required min="1" step="0.01" value={form.displayPrice} onChange={(e) => handleChange('displayPrice', e.target.value)}
                             className={inputClass}
                             placeholder="5000"
                         />
-                        <p className="text-xs text-slate-400 mt-1">Customer pays this amount</p>
+                        <p className="text-xs text-slate-400 mt-1">Charged online when a student registers. The website does not show course prices.</p>
                     </div>
                     <div>
-                        <label htmlFor="course-mrp" className="block text-sm font-medium text-slate-700 mb-1.5">Actual price / MRP (₹)</label>
+                        <label htmlFor="course-mrp" className="block text-sm font-medium text-slate-700 mb-1.5">Original price (₹), not shown</label>
                         <input
                             id="course-mrp"
                             type="number" min="0" step="0.01" value={form.originalPrice} onChange={(e) => handleChange('originalPrice', e.target.value)}
                             className={inputClass}
                             placeholder="10000"
                         />
-                        <p className="text-xs text-slate-400 mt-1">Shown with strikethrough (optional)</p>
+                        <p className="text-xs text-slate-400 mt-1">Not displayed on the website (optional)</p>
                     </div>
                     <div className="md:col-span-2">
                         <label htmlFor="course-images" className="block text-sm font-medium text-slate-700 mb-1.5">Course images</label>

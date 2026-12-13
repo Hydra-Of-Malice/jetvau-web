@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY_INFO } from "@/lib/constants";
 
 export const metadata: Metadata = {
     title: "Privacy Policy | JetVau Aerospace",
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
                 <h1 className="text-3xl font-bold text-slate-900 mb-8">Privacy Policy</h1>
 
                 <div className="prose prose-slate max-w-none space-y-6 text-slate-600">
-                    <p>Last updated: {new Date().toLocaleDateString()}</p>
+                    <p>Last updated: 13 December 2026</p>
 
                     <section>
                         <h2 className="text-xl font-bold text-slate-900 mb-2">1. Information We Collect</h2>
@@ -37,7 +38,7 @@ export default function PrivacyPage() {
                     <section>
                         <h2 className="text-xl font-bold text-slate-900 mb-2">4. Contact Us</h2>
                         <p>
-                            If you have any questions about this Privacy Policy, please contact us at <a href="mailto:privacy@jetvau.com" className="text-blue-600 hover:underline">privacy@jetvau.com</a>.
+                            If you have any questions about this Privacy Policy, please contact us at <a href={`mailto:${COMPANY_INFO.privacyEmail}`} className="text-blue-600 hover:underline">{COMPANY_INFO.privacyEmail}</a>.
                         </p>
                     </section>
                 </div>

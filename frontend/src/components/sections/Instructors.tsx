@@ -1,30 +1,53 @@
-import { Briefcase } from "lucide-react";
+"use client";
 
-const INSTRUCTORS = [
+import { Briefcase } from "lucide-react";
+import { useLang } from "@/contexts/LanguageContext";
+
+// Names, role and experience come from the client's checklist. Add `bio` and `image` when they send them.
+const INSTRUCTORS: {
+    name: string;
+    role: string;
+    roleHi: string;
+    exp: string;
+    expHi: string;
+    bio?: string;
+    bioHi?: string;
+}[] = [
     {
-        name: "Capt. Rajesh Singh",
-        role: "Head instructor",
-        exp: "15+ years experience",
-        bio: "Former Air Force pilot with over 2000 hours of flying experience. Certified DGCA Drone Instructor.",
-        image: "/images/instructor-1.jpg" // Placeholder
+        name: "Mr. Phanindra",
+        role: "Instructor",
+        roleHi: "प्रशिक्षक",
+        exp: "12 years in aviation",
+        expHi: "विमानन में 12 वर्ष",
     },
     {
-        name: "Amit Patel",
-        role: "Technical lead",
-        exp: "8+ years experience",
-        bio: "Expert in drone maintenance and aerial survey mapping. Specialized in GIS and photogrammetry.",
-        image: "/images/instructor-2.jpg"
-    }
+        name: "Mr. Vishal",
+        role: "Instructor",
+        roleHi: "प्रशिक्षक",
+        exp: "12 years in aviation",
+        expHi: "विमानन में 12 वर्ष",
+    },
 ];
 
 export function Instructors() {
+    const { lang, tr } = useLang();
+
     return (
         <section className="py-20 bg-white">
             <div className="container">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">Learn from <span className="text-secondary">experienced instructors</span></h2>
+                    <h2 className="text-3xl font-bold text-slate-900 mb-4">
+                        {lang === "hi" ? (
+                            <>अनुभवी <span className="text-secondary">प्रशिक्षकों</span> से सीखें</>
+                        ) : (
+                            <>Learn from <span className="text-secondary">experienced instructors</span></>
+                        )}
+                    </h2>
                     <p className="text-slate-600 max-w-2xl mx-auto">
-                        Our training is led by retired defense personnel and industry experts who bring real-world aviation discipline to drone operations.
+                        {tr(
+                            "Our training is led by industry experts and leaders, including aeronautical engineers, retired defense personnel and scientists.",
+                            "हमारी ट्रेनिंग इंडस्ट्री के विशेषज्ञों और लीडर्स के नेतृत्व में होती है, जिनमें एयरोनॉटिकल इंजीनियर, रक्षा सेवा से सेवानिवृत्त अधिकारी और वैज्ञानिक शामिल हैं।"
+                        )}
                     </p>
                 </div>
 
@@ -36,17 +59,19 @@ export function Instructors() {
                                 className="w-32 h-32 rounded-full bg-primary text-white shrink-0 border-4 border-white shadow-md flex items-center justify-center text-3xl font-semibold"
                                 aria-hidden="true"
                             >
-                                {inst.name.replace(/^Capt\.\s*/, "").split(" ").map((part) => part[0]).join("").slice(0, 2)}
+                                {inst.name.replace(/^(Capt|Mr|Dr|Ms|Mrs)\.?\s*/i, "").split(" ").map((part) => part[0]).join("").slice(0, 2)}
                             </div>
 
                             <div className="text-center md:text-left">
                                 <h3 className="text-xl font-bold text-slate-900">{inst.name}</h3>
-                                <div className="text-secondary font-medium mb-2">{inst.role}</div>
-                                <p className="text-sm text-slate-600 mb-4 leading-relaxed">{inst.bio}</p>
+                                <div className="text-secondary font-medium mb-2">{tr(inst.role, inst.roleHi)}</div>
+                                {inst.bio && (
+                                    <p className="text-sm text-slate-600 mb-4 leading-relaxed">{tr(inst.bio, inst.bioHi || inst.bio)}</p>
+                                )}
 
                                 <div className="flex items-center justify-center md:justify-start gap-4 text-xs font-semibold text-slate-500">
                                     <div className="flex items-center gap-1">
-                                        <Briefcase size={14} aria-hidden="true" /> {inst.exp}
+                                        <Briefcase size={14} aria-hidden="true" /> {tr(inst.exp, inst.expHi)}
                                     </div>
                                 </div>
                             </div>

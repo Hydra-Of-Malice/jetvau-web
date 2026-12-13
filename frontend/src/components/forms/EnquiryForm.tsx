@@ -1,22 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/Button";
 import { apiGet, apiPost } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/contexts/LanguageContext";
 
-const formSchema = z.object({
-    name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name is too long"),
-    phone: z.string().trim().regex(/^\d{10}$/, "Phone number must be 10 digits"),
-    email: z.string().trim().email("Invalid email address"),
-    course: z.string().min(1, "Please select a course"),
-    message: z.string().max(2000, "Message is too long").optional(),
-});
-
-type FormData = z.infer<typeof formSchema>;
+type FormData = {
+    name: string;
+    phone: string;
+    email: string;
+    course: string;
+    message?: string;
+};
 
 interface CourseOption {
     _id: string;
@@ -27,6 +26,19 @@ const inputClass =
     "w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary outline-none transition-colors";
 
 export function EnquiryForm({ className }: { className?: string }) {
+    const { lang, tr } = useLang();
+    const formSchema = useMemo(
+        () =>
+            z.object({
+                name: z.string().trim().min(2, tr("Name must be at least 2 characters", "नाम कम से कम 2 अक्षर का होना चाहिए")).max(100, tr("Name is too long", "नाम बहुत लंबा है")),
+                phone: z.string().trim().regex(/^\d{10}$/, tr("Phone number must be 10 digits", "फोन नंबर 10 अंकों का होना चाहिए")),
+                email: z.string().trim().email(tr("Invalid email address", "ईमेल पता सही नहीं है")),
+                course: z.string().min(1, tr("Please select a course", "कृपया कोर्स चुनें")),
+                message: z.string().max(2000, tr("Message is too long", "संदेश बहुत लंबा है")).optional(),
+            }),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [lang]
+    );
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [submitError, setSubmitError] = useState("");
@@ -58,7 +70,7 @@ export function EnquiryForm({ className }: { className?: string }) {
             setSubmitError(
                 error instanceof Error && error.message
                     ? error.message
-                    : "Failed to submit enquiry. Please try again."
+                    : tr("Failed to submit enquiry. Please try again.", "पूछताछ भेजी नहीं जा सकी। कृपया दोबारा प्रयास करें।")
             );
         } finally {
             setIsSubmitting(false);
@@ -68,16 +80,19 @@ export function EnquiryForm({ className }: { className?: string }) {
     if (isSuccess) {
         return (
             <div role="status" className={cn("bg-green-50 p-6 rounded-lg border border-green-200 text-center", className)}>
-                <h3 className="text-xl font-bold text-green-800 mb-2">Thank you</h3>
+                <h3 className="text-xl font-bold text-green-800 mb-2">{tr("Thank you", "धन्यवाद")}</h3>
                 <p className="text-green-700">
-                    We have received your enquiry. Our admissions team will contact you shortly.
+                    {tr(
+                        "We have received your enquiry. Our admissions team will contact you shortly.",
+                        "हमें आपकी पूछताछ मिल गई है। हमारी एडमिशन टीम जल्द ही आपसे संपर्क करेगी।"
+                    )}
                 </p>
                 <Button
                     variant="outline"
                     className="mt-4 border-green-600 text-green-800 hover:bg-green-100 hover:text-green-900"
                     onClick={() => setIsSuccess(false)}
                 >
-                    Send another enquiry
+                    {tr("Send another enquiry", "एक और पूछताछ भेजें")}
                 </Button>
             </div>
         );
@@ -85,23 +100,23 @@ export function EnquiryForm({ className }: { className?: string }) {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn("space-y-4 bg-white p-6 rounded-xl shadow-md border border-slate-100", className)}>
-            <h3 className="text-xl font-bold text-slate-900 mb-4">Enquire now</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-4">{tr("Enquire now", "अभी पूछताछ करें")}</h3>
 
             <div>
-                <label htmlFor="enquiry-name" className="block text-sm font-medium text-slate-700 mb-1">Full name</label>
+                <label htmlFor="enquiry-name" className="block text-sm font-medium text-slate-700 mb-1">{tr("Full name", "पूरा नाम")}</label>
                 <input
                     id="enquiry-name"
                     {...register("name")}
                     autoComplete="name"
                     aria-invalid={!!errors.name}
                     className={cn(inputClass, errors.name ? "border-red-500" : "border-slate-300")}
-                    placeholder="Your name"
+                    placeholder={tr("Your name", "आपका नाम")}
                 />
                 {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name.message}</p>}
             </div>
 
             <div>
-                <label htmlFor="enquiry-phone" className="block text-sm font-medium text-slate-700 mb-1">Phone number</label>
+                <label htmlFor="enquiry-phone" className="block text-sm font-medium text-slate-700 mb-1">{tr("Phone number", "फोन नंबर")}</label>
                 <input
                     id="enquiry-phone"
                     {...register("phone")}
@@ -110,13 +125,13 @@ export function EnquiryForm({ className }: { className?: string }) {
                     autoComplete="tel-national"
                     aria-invalid={!!errors.phone}
                     className={cn(inputClass, errors.phone ? "border-red-500" : "border-slate-300")}
-                    placeholder="10-digit mobile number"
+                    placeholder={tr("10-digit mobile number", "10 अंकों का मोबाइल नंबर")}
                 />
                 {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone.message}</p>}
             </div>
 
             <div>
-                <label htmlFor="enquiry-email" className="block text-sm font-medium text-slate-700 mb-1">Email address</label>
+                <label htmlFor="enquiry-email" className="block text-sm font-medium text-slate-700 mb-1">{tr("Email address", "ईमेल पता")}</label>
                 <input
                     id="enquiry-email"
                     {...register("email")}
@@ -130,29 +145,29 @@ export function EnquiryForm({ className }: { className?: string }) {
             </div>
 
             <div>
-                <label htmlFor="enquiry-course" className="block text-sm font-medium text-slate-700 mb-1">Course</label>
+                <label htmlFor="enquiry-course" className="block text-sm font-medium text-slate-700 mb-1">{tr("Course", "कोर्स")}</label>
                 <select
                     id="enquiry-course"
                     {...register("course")}
                     aria-invalid={!!errors.course}
                     className={cn(inputClass, "bg-white", errors.course ? "border-red-500" : "border-slate-300")}
                 >
-                    <option value="">Choose a course</option>
+                    <option value="">{tr("Choose a course", "कोर्स चुनें")}</option>
                     {courses.map((c) => (
                         <option key={c._id} value={c.title}>{c.title}</option>
                     ))}
-                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="Not sure yet">{tr("Not sure yet", "अभी तय नहीं")}</option>
                 </select>
                 {errors.course && <p className="text-xs text-red-600 mt-1">{errors.course.message}</p>}
             </div>
 
             <div>
-                <label htmlFor="enquiry-message" className="block text-sm font-medium text-slate-700 mb-1">Message (optional)</label>
+                <label htmlFor="enquiry-message" className="block text-sm font-medium text-slate-700 mb-1">{tr("Message (optional)", "संदेश (वैकल्पिक)")}</label>
                 <textarea
                     id="enquiry-message"
                     {...register("message")}
                     className={cn(inputClass, "border-slate-300 h-24")}
-                    placeholder="Your question"
+                    placeholder={tr("Your question", "आपका प्रश्न")}
                 />
                 {errors.message && <p className="text-xs text-red-600 mt-1">{errors.message.message}</p>}
             </div>
@@ -162,11 +177,11 @@ export function EnquiryForm({ className }: { className?: string }) {
             )}
 
             <Button type="submit" className="w-full" isLoading={isSubmitting}>
-                {isSubmitting ? "Sending" : "Send enquiry"}
+                {isSubmitting ? tr("Sending", "भेज रहे हैं") : tr("Send enquiry", "पूछताछ भेजें")}
             </Button>
 
             <p className="text-xs text-slate-500 text-center mt-2">
-                We only use your details to reply to this enquiry.
+                {tr("We only use your details to reply to this enquiry.", "हम आपकी जानकारी का उपयोग केवल इस पूछताछ का जवाब देने के लिए करते हैं।")}
             </p>
         </form>
     );

@@ -30,8 +30,8 @@ const config: Config = {
                 }
             },
             fontFamily: {
-                // layout.tsx loads Inter into --font-inter
-                sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+                // layout.tsx loads Inter into --font-inter and a Devanagari font into --font-hindi
+                sans: ["var(--font-inter)", "var(--font-hindi)", "ui-sans-serif", "system-ui", "sans-serif"],
                 mono: ["ui-monospace", "SFMono-Regular", "monospace"],
             },
         },
