@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "Best drone training in India",
     "Drone Training Jabalpur",
     "Remote Pilot License India",
-    "Small RPC Certification",
+    "Remote Pilot Certificate RPC",
     "Drone Course Madhya Pradesh",
     "DGCA Drone Training",
     "Agriculture drone training",

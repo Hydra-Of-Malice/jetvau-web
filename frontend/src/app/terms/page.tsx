@@ -60,10 +60,10 @@ export default function TermsPage() {
                         4. Cancellation &amp; Refund Policy
                     </h2>
                     <p className="text-gray-600 leading-relaxed">
-                        Refunds are subject to the approval of the company. The candidature
-                        will be cancelled, and the fee will not be refunded, in case of
-                        misbehavior, absence, or not paying the agreed amount before training
-                        begins.
+                        Fee once paid will not be refunded, except at the discretion of the
+                        management. The candidature will be cancelled, and the fee will not be
+                        refunded, in case of misbehavior, absence, or not paying the agreed
+                        amount before training begins.
                     </p>
                 </section>
 

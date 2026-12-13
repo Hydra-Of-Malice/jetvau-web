@@ -62,8 +62,8 @@ export function FeaturedCourses() {
                         </h2>
                         <p className="text-slate-600 text-lg">
                             {tr(
-                                "Authorized training for the Small Category Remote Pilot Certificate (RPC) and specialized operational courses.",
-                                "स्मॉल कैटेगरी रिमोट पायलट सर्टिफिकेट (RPC) और विशेष ऑपरेशनल कोर्स की अधिकृत ट्रेनिंग।"
+                                "Remote Pilot Certificate (RPC) training with 20 hours of flying, plus drone assembly and FPV courses.",
+                                "20 घंटे की फ्लाइंग के साथ रिमोट पायलट सर्टिफिकेट (RPC) ट्रेनिंग, साथ में ड्रोन असेंबली और FPV कोर्स।"
                             )}
                         </p>
                     </div>

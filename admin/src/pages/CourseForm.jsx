@@ -224,7 +224,7 @@ export default function CourseForm() {
                             id="course-title"
                             type="text" required maxLength={200} value={form.title} onChange={(e) => handleChange('title', e.target.value)}
                             className={inputClass}
-                            placeholder="Small Remote Pilot Certificate (RPC)"
+                            placeholder="Remote Pilot Certificate (RPC)"
                         />
                         {isEdit && <p className="text-xs text-slate-400 mt-1">Changing the title also changes the course URL</p>}
                     </div>

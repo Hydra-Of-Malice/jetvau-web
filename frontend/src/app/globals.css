@@ -22,3 +22,22 @@ body {
     text-wrap: balance;
   }
 }
+
+@keyframes jv-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.jv-marquee-track {
+  animation: jv-marquee 40s linear infinite;
+}
+
+.jv-marquee:hover .jv-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv-marquee-track {
+    animation: none;
+  }
+}

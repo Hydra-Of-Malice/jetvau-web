@@ -6,10 +6,10 @@ import { useLang } from "@/contexts/LanguageContext";
 const TRUST_ITEMS = [
     {
         icon: ShieldCheck,
-        title: "DGCA aligned",
-        titleHi: "DGCA के अनुरूप",
-        desc: "Authorized curriculum",
-        descHi: "मान्यता प्राप्त पाठ्यक्रम",
+        title: "DGCA aligned curriculum",
+        titleHi: "DGCA के अनुरूप पाठ्यक्रम",
+        desc: "Plus many more benefits",
+        descHi: "और भी बहुत कुछ",
     },
     {
         icon: Award,

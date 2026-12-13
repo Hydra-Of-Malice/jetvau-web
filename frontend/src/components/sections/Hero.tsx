@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { WHATSAPP_HREF } from "@/lib/constants";
+import { OFFER_LABEL, OFFER_LABEL_HI, WHATSAPP_HREF } from "@/lib/constants";
 import { useLang } from "@/contexts/LanguageContext";
 
 export function Hero() {
@@ -33,22 +33,22 @@ export function Hero() {
 
                     <h1 className="text-4xl md:text-6xl font-bold leading-tight">
                         {lang === "hi" ? (
-                            <>जबलपुर में <span className="text-secondary">ड्रोन ऑपरेशन</span> में महारत हासिल करें</>
+                            <>जबलपुर में <span className="text-secondary">ड्रोन ट्रेनिंग</span></>
                         ) : (
-                            <>Master <span className="text-secondary">drone operations</span> in Jabalpur</>
+                            <><span className="text-secondary">Drone training</span> in Jabalpur</>
                         )}
                     </h1>
 
                     <p className="text-lg md:text-xl text-slate-200 max-w-2xl leading-relaxed">
                         {lang === "hi" ? (
                             <>
-                                <span className="font-semibold text-white">रिमोट पायलट सर्टिफिकेट (RPC)</span> पाएं और अपने करियर को नई उड़ान दें।
-                                प्रैक्टिकल अनुभव के लिए भारत के सर्वश्रेष्ठ ड्रोन ट्रेनिंग संस्थान से जुड़ें।
+                                <span className="font-semibold text-white">10 साल तक वैध रिमोट पायलट सर्टिफिकेट (RPC)</span> पाएं
+                                और अपने करियर को नई उड़ान दें। DGCA के अनुरूप पाठ्यक्रम और प्रैक्टिकल फ्लाइंग।
                             </>
                         ) : (
                             <>
-                                Get your <span className="font-semibold text-white">Remote Pilot Certificate (RPC)</span> and launch a high-flying career.
-                                Join India&apos;s best drone training institute for hands-on practical experience.
+                                Get your <span className="font-semibold text-white">Remote Pilot Certificate (RPC), valid for 10 years</span>,
+                                and launch a high-flying career. DGCA aligned curriculum with hands-on flying.
                             </>
                         )}
                     </p>
@@ -68,9 +68,14 @@ export function Hero() {
                         </Button>
                     </div>
 
-                    <p className="text-sm text-slate-400 pt-2">
-                        {tr("Limited seats in each batch", "हर बैच में सीमित सीटें")}
-                    </p>
+                    <a
+                        href={WHATSAPP_HREF}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block rounded-full border border-secondary/60 bg-secondary/15 px-4 py-1.5 text-sm font-medium text-orange-200 hover:bg-secondary/25 transition-colors"
+                    >
+                        {tr(OFFER_LABEL, OFFER_LABEL_HI)}
+                    </a>
                 </motion.div>
             </div>
         </section>

@@ -50,6 +50,25 @@ export function AboutContent() {
                     />
                 </div>
 
+                {/* How we teach */}
+                <div className="mb-20 max-w-3xl mx-auto text-center">
+                    <h2 className="text-3xl font-bold text-slate-900 mb-6">
+                        {tr("Online and offline courses", "ऑनलाइन और ऑफलाइन कोर्स")}
+                    </h2>
+                    <p className="text-lg text-slate-600 leading-relaxed mb-4">
+                        {tr(
+                            "You can take our courses online or offline. Food, accommodation and transport are available on demand.",
+                            "आप हमारे कोर्स ऑनलाइन या ऑफलाइन कर सकते हैं। मांग पर खाना, रहने की व्यवस्था और परिवहन उपलब्ध है।"
+                        )}
+                    </p>
+                    <p className="text-lg text-slate-600 leading-relaxed">
+                        {tr(
+                            "We can also add drone training for schools.",
+                            "हम स्कूलों के लिए ड्रोन ट्रेनिंग भी शुरू कर सकते हैं।"
+                        )}
+                    </p>
+                </div>
+
                 {/* Vision and mission */}
                 <div className="bg-slate-50 rounded-3xl p-12">
                     <h2 className="text-3xl font-bold text-center text-slate-900 mb-12">

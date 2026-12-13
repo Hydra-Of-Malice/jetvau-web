@@ -1,36 +1,36 @@
 "use client";
 
-import { Target, Users, Plane, CheckCircle2 } from "lucide-react";
+import { Target, Users, Plane, Shield } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
 const REASONS = [
     {
+        icon: Shield,
+        title: "Trainers of armed forces",
+        titleHi: "सशस्त्र बलों को प्रशिक्षित करने वाले प्रशिक्षक",
+        desc: "Experienced trainers who have trained armed forces personnel.",
+        descHi: "अनुभवी प्रशिक्षक, जिन्होंने सशस्त्र बलों के जवानों को प्रशिक्षित किया है।",
+    },
+    {
         icon: Users,
-        title: "Small batches",
-        titleHi: "छोटे बैच",
-        desc: "Personalized attention with a 1:3 instructor to student ratio.",
-        descHi: "1:3 प्रशिक्षक-छात्र अनुपात के साथ व्यक्तिगत ध्यान।",
+        title: "Industry experts",
+        titleHi: "इंडस्ट्री विशेषज्ञ",
+        desc: "Learn from engineers, scientists and professionals working in the drone industry.",
+        descHi: "ड्रोन इंडस्ट्री में काम करने वाले इंजीनियर, वैज्ञानिक और पेशेवरों से सीखें।",
+    },
+    {
+        icon: Target,
+        title: "Career guidance sessions",
+        titleHi: "करियर गाइडेंस सेशन",
+        desc: "Specialized career guidance sessions, with placement assistance for drone pilot jobs.",
+        descHi: "विशेष करियर गाइडेंस सेशन, साथ में ड्रोन पायलट की नौकरियों के लिए प्लेसमेंट सहायता।",
     },
     {
         icon: Plane,
         title: "Hands-on training",
         titleHi: "प्रैक्टिकल ट्रेनिंग",
-        desc: "Practical field training on actual DGCA-approved drones.",
-        descHi: "असली DGCA-अनुमोदित ड्रोन पर फील्ड में प्रैक्टिकल प्रशिक्षण।",
-    },
-    {
-        icon: Target,
-        title: "Career focus",
-        titleHi: "करियर पर फोकस",
-        desc: "100% placement assistance for drone pilot jobs.",
-        descHi: "ड्रोन पायलट की नौकरियों के लिए 100% प्लेसमेंट सहायता।",
-    },
-    {
-        icon: CheckCircle2,
-        title: "DGCA compliant",
-        titleHi: "DGCA के नियमों का पालन",
-        desc: "Strict adherence to latest drone rules and safety protocols.",
-        descHi: "ड्रोन के नवीनतम नियमों और सुरक्षा प्रोटोकॉल का सख्ती से पालन।",
+        desc: "20 hours of flying on actual DGCA-approved drones.",
+        descHi: "असली DGCA-अनुमोदित ड्रोन पर 20 घंटे की फ्लाइंग।",
     },
 ];
 

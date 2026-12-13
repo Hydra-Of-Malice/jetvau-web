@@ -35,7 +35,9 @@ export const PHONE_HREF = `tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`;
 export const WHATSAPP_HREF = `https://wa.me/${COMPANY_INFO.whatsapp}`;
 
 // The fee a student pays online when registering. Course prices are not shown on the site.
-export const PRICE_LABEL = "Contact for latest prices";
-export const PRICE_LABEL_HI = "ताज़ा कीमत के लिए संपर्क करें";
+export const PRICE_LABEL = "Contact for the current prices";
+export const PRICE_LABEL_HI = "मौजूदा कीमतों के लिए संपर्क करें";
+export const OFFER_LABEL = "Contact now for latest offers";
+export const OFFER_LABEL_HI = "ताज़ा ऑफ़र के लिए अभी संपर्क करें";
 export const EMI_NOTE = "EMI options available";
 export const EMI_NOTE_HI = "EMI विकल्प उपलब्ध हैं";
