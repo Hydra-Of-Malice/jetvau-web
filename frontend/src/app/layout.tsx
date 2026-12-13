@@ -46,6 +46,11 @@ export const metadata: Metadata = {
     title: "JetVau Aerospace - Drone Training Institute",
     description: "A Govt (DGCA) authorized drone training center in Jabalpur. Start your career as a certified drone pilot.",
     siteName: "JetVau Aerospace",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "JetVau Aerospace logo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 

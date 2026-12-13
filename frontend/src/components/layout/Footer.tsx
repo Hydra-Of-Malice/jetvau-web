@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS, PHONE_HREF } from "@/lib/constants";
 import { apiGet } from "@/lib/api";
@@ -31,7 +32,12 @@ export function Footer() {
 
                     {/* Brand */}
                     <div className="space-y-4">
-                        <h3 className="text-2xl font-bold text-white tracking-tight">{COMPANY_INFO.name}</h3>
+                        <div className="flex items-center gap-3">
+                            <span className="flex h-12 w-14 items-center justify-center rounded-lg bg-white p-1.5">
+                                <Image src="/images/logo-mark.png" alt="" width={681} height={556} className="h-full w-auto" />
+                            </span>
+                            <h3 className="text-2xl font-bold text-white tracking-tight">{COMPANY_INFO.name}</h3>
+                        </div>
                         <p className="text-sm leading-relaxed max-w-xs">
                             {tr(
                                 "Govt (DGCA) authorized drone training center in Jabalpur, Madhya Pradesh.",
@@ -103,7 +109,7 @@ export function Footer() {
                             </li>
                             <li className="flex items-center gap-3">
                                 <Mail size={20} className="text-secondary shrink-0" />
-                                <span className="flex flex-col text-sm">
+                                <span className="flex min-w-0 flex-col break-all text-sm">
                                     <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-white">{COMPANY_INFO.email}</a>
                                     <a href={`mailto:${COMPANY_INFO.secondaryEmail}`} className="hover:text-white">{COMPANY_INFO.secondaryEmail}</a>
                                 </span>

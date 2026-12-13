@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, User, LogOut, BookOpen, Languages } from "lucide-react";
@@ -55,12 +56,11 @@ export function Navbar() {
         <nav className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/80 backdrop-blur-md">
             <div className="container flex h-20 items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2">
-                    <div className="h-10 w-10 rounded-lg bg-secondary flex items-center justify-center text-white font-bold text-xl">
-                        JV
-                    </div>
-                    <span className="text-xl font-bold tracking-tight text-primary">
-                        {COMPANY_INFO.name}
+                <Link href="/" className="flex items-center gap-3" aria-label={COMPANY_INFO.name}>
+                    <Image src="/images/logo-mark.png" alt="" width={681} height={556} priority className="h-10 w-auto" />
+                    <span className="flex flex-col leading-none" aria-hidden="true">
+                        <span className="text-xl font-extrabold tracking-tight text-[#0B2A55]">JETVAU</span>
+                        <span className="mt-1 text-[10px] font-semibold tracking-[0.32em] text-[#F5883A]">AEROSPACE</span>
                     </span>
                 </Link>
 

@@ -18,8 +18,8 @@ export default function Sidebar() {
                 {/* Logo */}
                 <div className="p-6 border-b border-white/10">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center font-bold text-lg">
-                            JV
+                        <div className="h-10 w-12 rounded-lg bg-white p-1 flex items-center justify-center">
+                            <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="" className="h-full w-auto" />
                         </div>
                         <div>
                             <h1 className="font-bold text-lg leading-tight">JetVau</h1>

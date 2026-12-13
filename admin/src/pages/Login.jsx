@@ -31,9 +31,7 @@ export default function Login() {
             <div className="w-full max-w-md">
                 {/* Logo */}
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-white font-bold text-2xl mb-4">
-                        JV
-                    </div>
+                    <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="JetVau Aerospace" className="mx-auto mb-4 h-16 w-auto" />
                     <h1 className="text-2xl font-bold text-slate-900">Admin panel</h1>
                     <p className="text-slate-500 text-sm mt-1">Sign in to manage JetVau Aerospace</p>
                 </div>
