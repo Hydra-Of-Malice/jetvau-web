@@ -13,7 +13,7 @@ if (missingEnv.length > 0) {
     const message = `Missing required environment variables: ${missingEnv.join(", ")}`;
     // Running directly (npm start): stop. On Vercel: answer every request with a readable 503
     // that names the missing variables (names only), instead of an opaque crashed function.
-    if (require.main === module) throw new Error(message);
+    if (!process.env.VERCEL && require.main === module) throw new Error(message);
     console.error(message);
     module.exports = (req, res) => {
         res.status(503).json({ error: "Server is not configured", missing: missingEnv });
