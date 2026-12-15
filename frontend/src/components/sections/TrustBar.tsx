@@ -8,8 +8,8 @@ const TRUST_ITEMS = [
         icon: ShieldCheck,
         title: "DGCA aligned curriculum",
         titleHi: "DGCA के अनुरूप पाठ्यक्रम",
-        desc: "Plus many more benefits",
-        descHi: "और भी बहुत कुछ",
+        desc: "Industry-oriented training",
+        descHi: "इंडस्ट्री-उन्मुख प्रशिक्षण",
     },
     {
         icon: Award,
