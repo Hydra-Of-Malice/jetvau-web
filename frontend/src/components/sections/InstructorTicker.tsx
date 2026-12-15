@@ -6,6 +6,9 @@ import { useLang } from "@/contexts/LanguageContext";
 const ITEMS: { en: string; hi: string }[] = [
     { en: "Trainers of armed forces personnel", hi: "सशस्त्र बलों को प्रशिक्षित करने वाले प्रशिक्षक" },
     { en: "RPC valid for 10 years", hi: "RPC 10 साल तक वैध" },
+    { en: "Instructor viva guidance", hi: "प्रशिक्षक द्वारा वाइवा गाइडेंस" },
+    { en: "Specialized career guidance sessions", hi: "विशेष करियर गाइडेंस सेशन" },
+    { en: "Food, accommodation and transport available", hi: "खाना, रहने की व्यवस्था और परिवहन उपलब्ध" },
 ];
 
 export function InstructorTicker() {
