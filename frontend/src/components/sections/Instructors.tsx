@@ -29,20 +29,21 @@ const INSTRUCTORS: {
     },
 ];
 
-export function Instructors() {
+export function Instructors({ asPage = false }: { asPage?: boolean }) {
     const { lang, tr } = useLang();
+    const Heading = asPage ? "h1" : "h2";
 
     return (
         <section className="py-20 bg-white">
             <div className="container">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">
+                    <Heading className="text-3xl font-bold text-slate-900 mb-4">
                         {lang === "hi" ? (
                             <>अनुभवी <span className="text-secondary">प्रशिक्षकों</span> से सीखें</>
                         ) : (
                             <>Learn from <span className="text-secondary">experienced instructors</span></>
                         )}
-                    </h2>
+                    </Heading>
                     <p className="text-slate-600 max-w-2xl mx-auto">
                         {tr(
                             "Our training is led by industry experts and leaders, including aeronautical engineers, retired defense personnel and scientists.",

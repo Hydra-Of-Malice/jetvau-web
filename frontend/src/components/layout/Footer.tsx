@@ -65,6 +65,11 @@ export function Footer() {
                                 </li>
                             ))}
                             <li>
+                                <Link href="/instructors" className="text-sm hover:text-secondary transition-colors">
+                                    {tr("Instructors", "प्रशिक्षक")}
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/privacy" className="text-sm hover:text-secondary transition-colors">{tr("Privacy policy", "गोपनीयता नीति")}</Link>
                             </li>
                             <li>
