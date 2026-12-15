@@ -2,27 +2,27 @@
 
 import { useLang } from "@/contexts/LanguageContext";
 
-// Scrolling strip with instructor details. Update names here when the client sends more.
+// Scrolling strip under the hero. Add or remove lines here.
 const ITEMS: { en: string; hi: string }[] = [
-    { en: "Mr. Phanindra, Instructor, 12 years in aviation", hi: "श्री फणींद्र, प्रशिक्षक, विमानन में 12 वर्ष" },
-    { en: "Mr. Vishal, Instructor, 12 years in aviation", hi: "श्री विशाल, प्रशिक्षक, विमानन में 12 वर्ष" },
     { en: "Trainers of armed forces personnel", hi: "सशस्त्र बलों को प्रशिक्षित करने वाले प्रशिक्षक" },
     { en: "RPC valid for 10 years", hi: "RPC 10 साल तक वैध" },
 ];
 
 export function InstructorTicker() {
     const { tr } = useLang();
-    // The list is rendered twice so the loop has no gap.
-    const loop = [...ITEMS, ...ITEMS];
+    // Each half of the track must be wider than the screen, or the loop shows a gap. So repeat
+    // the list to at least 8 entries per half, and render two halves (the animation moves 50%).
+    const half = Array.from({ length: Math.ceil(8 / ITEMS.length) }, () => ITEMS).flat();
+    const loop = [...half, ...half];
 
     return (
         <section
             className="jv-marquee overflow-hidden bg-primary py-3 text-white"
-            aria-label={tr("Our instructors", "हमारे प्रशिक्षक")}
+            aria-label={tr("Highlights", "मुख्य विशेषताएं")}
         >
             <div className="jv-marquee-track flex w-max gap-12 whitespace-nowrap text-sm font-medium">
                 {loop.map((item, i) => (
-                    <span key={i} className="flex items-center gap-12" aria-hidden={i >= ITEMS.length}>
+                    <span key={i} className="flex items-center gap-12" aria-hidden={i >= half.length}>
                         {tr(item.en, item.hi)}
                         <span className="text-secondary" aria-hidden="true">•</span>
                     </span>
