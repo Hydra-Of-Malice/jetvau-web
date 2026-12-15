@@ -14,7 +14,6 @@ interface CourseCardProps {
     duration: string;
     image: string;
     features: string[];
-    isEnrolled?: boolean;
 }
 
 const CATEGORY_HI: Record<string, string> = {
@@ -23,7 +22,7 @@ const CATEGORY_HI: Record<string, string> = {
 };
 
 // Prices are not shown on the site. Visitors are asked to contact admissions for the latest fees.
-export function CourseCard({ slug, title, category, duration, image, features, isEnrolled }: CourseCardProps) {
+export function CourseCard({ slug, title, category, duration, image, features }: CourseCardProps) {
     const { tr } = useLang();
 
     return (
@@ -43,12 +42,6 @@ export function CourseCard({ slug, title, category, duration, image, features, i
                     <span className="px-3 py-1 w-fit text-xs font-semibold bg-white/90 text-primary rounded-full shadow-sm">
                         {tr(category, CATEGORY_HI[category] || category)}
                     </span>
-                    {isEnrolled && (
-                        <span className="px-3 py-1 w-fit text-xs font-semibold bg-green-600 text-white rounded-full shadow-sm flex items-center gap-1.5">
-                            <CheckCircle size={14} aria-hidden="true" />
-                            {tr("Enrolled", "नामांकित")}
-                        </span>
-                    )}
                 </div>
             </div>
 

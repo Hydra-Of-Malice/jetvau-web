@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { CourseCard } from "@/components/ui/CourseCard";
 import { Loader2 } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
 import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
@@ -20,9 +19,7 @@ interface Course {
 }
 
 export default function CoursesPage() {
-    const { user, token } = useAuth();
     const { tr } = useLang();
-    const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set());
     const [courses, setCourses] = useState<Course[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -32,21 +29,6 @@ export default function CoursesPage() {
             .catch(console.error)
             .finally(() => setLoading(false));
     }, []);
-
-    useEffect(() => {
-        if (user && token) {
-            apiGet("/payments/my-enrollments", token)
-                .then((data) => {
-                    const paidIds = data.enrollments
-                        ?.filter((e: any) => e.status === "PAID" && e.course)
-                        .map((e: any) => e.course._id) || [];
-                    setEnrolledCourseIds(new Set(paidIds));
-                })
-                .catch(console.error);
-        } else {
-            setEnrolledCourseIds(new Set());
-        }
-    }, [user, token]);
 
     return (
         <div className="min-h-screen bg-slate-50 pt-24 pb-16">
@@ -83,7 +65,6 @@ export default function CoursesPage() {
                                 duration={course.duration}
                                 image={course.image}
                                 features={course.features}
-                                isEnrolled={enrolledCourseIds.has(course._id)}
                             />
                         ))}
                     </div>
