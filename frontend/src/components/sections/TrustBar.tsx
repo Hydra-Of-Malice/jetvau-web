@@ -15,8 +15,8 @@ const TRUST_ITEMS = [
         icon: Award,
         title: "Expert instructors",
         titleHi: "अनुभवी प्रशिक्षक",
-        desc: "Engineers, defense veterans, scientists",
-        descHi: "इंजीनियर, रक्षा सेवानिवृत्त, वैज्ञानिक",
+        desc: "Aeronautical engineers, aviation experts",
+        descHi: "एयरोनॉटिकल इंजीनियर, विमानन विशेषज्ञ",
     },
     {
         icon: Users,
