@@ -240,10 +240,10 @@ export default function CourseForm() {
                         </select>
                     </div>
                     <div>
-                        <label htmlFor="course-duration" className="block text-sm font-medium text-slate-700 mb-1.5">Duration *</label>
+                        <label htmlFor="course-duration" className="block text-sm font-medium text-slate-700 mb-1.5">Duration (optional)</label>
                         <input
                             id="course-duration"
-                            type="text" required value={form.duration} onChange={(e) => handleChange('duration', e.target.value)}
+                            type="text" value={form.duration} onChange={(e) => handleChange('duration', e.target.value)}
                             className={inputClass}
                             placeholder="5 days"
                         />

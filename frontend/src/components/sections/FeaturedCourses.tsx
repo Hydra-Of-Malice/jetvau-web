@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
+import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
 
 interface Course {
@@ -28,7 +29,7 @@ export function FeaturedCourses() {
 
     useEffect(() => {
         apiGet("/courses")
-            .then((data) => setCourses(data.courses || []))
+            .then((data) => setCourses(sortCourses(data.courses || [])))
             .catch(console.error)
             .finally(() => setLoading(false));
     }, []);

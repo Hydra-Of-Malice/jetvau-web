@@ -12,13 +12,13 @@ const mongoose = require("mongoose");
 const Course = require("../models/Course");
 
 const REGISTRATION_FEE_PAISE = 200000;
-const DURATION = "5 days to 2 weeks";
 
 const COURSES = [
     {
         title: "Remote Pilot Certificate (RPC)",
         legacyTitles: ["Small RPC"],
         category: "Certification",
+        duration: "5 to 6 days",
         description:
             "DGCA aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, 20 hours of flying and instructor viva guidance at our Jabalpur training center.",
         features: [
@@ -66,7 +66,6 @@ async function main() {
         }
         await Course.create({
             ...data,
-            duration: DURATION,
             price: REGISTRATION_FEE_PAISE,
             displayPrice: "Contact for latest prices",
             syllabus: [],

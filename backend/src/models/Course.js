@@ -29,7 +29,7 @@ const courseSchema = new mongoose.Schema(
         },
         duration: {
             type: String,
-            required: [true, "Duration is required"],
+            default: "",
         },
         price: {
             type: Number,

@@ -107,10 +107,12 @@ export default function MyCoursesPage() {
                                                     <span className="text-xs font-semibold bg-green-100 text-green-700 px-2.5 py-1 rounded-full">
                                                         Enrolled
                                                     </span>
-                                                    <span className="text-xs text-gray-400 flex items-center gap-1">
-                                                        <Clock size={12} aria-hidden="true" />
-                                                        {enrollment.course.duration}
-                                                    </span>
+                                                    {enrollment.course.duration && (
+                                                        <span className="text-xs text-gray-400 flex items-center gap-1">
+                                                            <Clock size={12} aria-hidden="true" />
+                                                            {enrollment.course.duration}
+                                                        </span>
+                                                    )}
                                                 </div>
                                                 <h3 className="font-bold text-gray-900 mb-1">
                                                     {enrollment.course.title}

@@ -135,9 +135,9 @@ router.post("/", auth, adminOnly, async (req, res) => {
         const data = pickCourseFields(req.body);
         const { title, category, duration, price, displayPrice, description } = data;
 
-        if (!title || !category || !duration || price === undefined || !displayPrice || !description) {
+        if (!title || !category || price === undefined || !displayPrice || !description) {
             return res.status(400).json({
-                error: "Required fields: title, category, duration, price, displayPrice, description",
+                error: "Required fields: title, category, price, displayPrice, description",
             });
         }
 

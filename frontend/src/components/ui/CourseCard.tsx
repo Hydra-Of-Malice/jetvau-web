@@ -58,10 +58,12 @@ export function CourseCard({ slug, title, category, duration, image, features, i
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 mb-4">
-                    <div className="flex items-center gap-1">
-                        <Clock size={16} aria-hidden="true" />
-                        <span>{duration}</span>
-                    </div>
+                    {duration && (
+                        <div className="flex items-center gap-1">
+                            <Clock size={16} aria-hidden="true" />
+                            <span>{duration}</span>
+                        </div>
+                    )}
                     <div className="flex items-center gap-1.5 font-semibold">
                         <Tag size={16} className="text-primary" aria-hidden="true" />
                         <span className="text-primary">{tr(PRICE_LABEL, PRICE_LABEL_HI)}</span>

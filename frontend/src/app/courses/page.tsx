@@ -5,6 +5,7 @@ import { CourseCard } from "@/components/ui/CourseCard";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
+import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
 import { EMI_NOTE, EMI_NOTE_HI } from "@/lib/constants";
 
@@ -27,7 +28,7 @@ export default function CoursesPage() {
 
     useEffect(() => {
         apiGet("/courses")
-            .then((data) => setCourses(data.courses || []))
+            .then((data) => setCourses(sortCourses(data.courses || [])))
             .catch(console.error)
             .finally(() => setLoading(false));
     }, []);

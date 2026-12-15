@@ -108,10 +108,12 @@ export default function CourseDetailPage() {
                             <p className="text-xl text-slate-300 mb-8 max-w-2xl">{course.description}</p>
 
                             <div className="flex flex-wrap gap-6 text-sm font-medium text-slate-400">
-                                <div className="flex items-center gap-2">
-                                    <Clock size={20} className="text-secondary" aria-hidden="true" />
-                                    <span>{course.duration}</span>
-                                </div>
+                                {course.duration && (
+                                    <div className="flex items-center gap-2">
+                                        <Clock size={20} className="text-secondary" aria-hidden="true" />
+                                        <span>{course.duration}</span>
+                                    </div>
+                                )}
                                 <div className="flex items-center gap-2">
                                     <Tag size={20} className="text-secondary" aria-hidden="true" />
                                     <span>{tr(PRICE_LABEL, PRICE_LABEL_HI)}</span>
