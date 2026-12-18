@@ -75,7 +75,7 @@ export function Footer() {
                                 <Link href="/privacy" className="text-sm hover:text-secondary transition-colors">{tr("Privacy policy", "गोपनीयता नीति")}</Link>
                             </li>
                             <li>
-                                <Link href="/terms" className="text-sm hover:text-secondary transition-colors">{tr("Terms of service", "नियम और शर्तें")}</Link>
+                                <Link href="/terms" className="text-sm hover:text-secondary transition-colors">{tr("Terms and conditions", "नियम और शर्तें")}</Link>
                             </li>
                         </ul>
                     </div>

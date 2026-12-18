@@ -8,7 +8,7 @@ import { EMI_NOTE, EMI_NOTE_HI, HERO_IMAGE, OFFER_LABEL, OFFER_LABEL_HI, TERMS_N
 import { useLang } from "@/contexts/LanguageContext";
 
 const CHIPS = [
-    { en: "DGCA aligned curriculum", hi: "DGCA के अनुरूप पाठ्यक्रम" },
+    { en: "DGCA-aligned curriculum", hi: "DGCA के अनुरूप पाठ्यक्रम" },
     { en: "Expert instructors", hi: "अनुभवी प्रशिक्षक" },
     { en: "Standard operating procedures", hi: "मानक संचालन प्रक्रियाएं" },
 ];

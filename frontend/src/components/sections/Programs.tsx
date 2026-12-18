@@ -33,18 +33,18 @@ const PROGRAMS: {
         titleHi: "ड्रोन असेंबली",
         href: "/courses/drone-assembly",
         topics: [
-            { en: "Understanding drone anatomy", hi: "ड्रोन की बनावट को समझना" },
-            { en: "Drone electronics and propulsion system", hi: "ड्रोन इलेक्ट्रॉनिक्स और प्रोपल्शन सिस्टम" },
+            { en: "Drone anatomy", hi: "ड्रोन की बनावट" },
+            { en: "Drone electronics and propulsion systems", hi: "ड्रोन इलेक्ट्रॉनिक्स और प्रोपल्शन सिस्टम" },
             { en: "Mechanical components and integration", hi: "यांत्रिक पुर्जे और इंटीग्रेशन" },
         ],
     },
     {
         icon: Sprout,
-        title: "Agriculture Focused Training",
+        title: "Agriculture-Focused Training",
         titleHi: "कृषि-केंद्रित प्रशिक्षण",
         href: "/courses/agriculture-drone-training",
         topics: [
-            { en: "Agriculture drone anatomy", hi: "कृषि ड्रोन की बनावट" },
+            { en: "Agricultural drone anatomy", hi: "कृषि ड्रोन की बनावट" },
             { en: "Indian crops and varieties", hi: "भारतीय फसलें और उनकी किस्में" },
             { en: "Crop-specific spraying techniques", hi: "फसल के अनुसार छिड़काव की तकनीकें" },
             { en: "Crop monitoring", hi: "फसल की निगरानी" },

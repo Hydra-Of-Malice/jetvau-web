@@ -11,7 +11,7 @@ const HIGHLIGHTS = [
     },
     {
         icon: Compass,
-        title: "Specialised career guidance sessions",
+        title: "Specialized career guidance sessions",
         titleHi: "विशेष करियर गाइडेंस सेशन",
     },
     {
@@ -26,7 +26,7 @@ const HIGHLIGHTS = [
     },
     {
         icon: ShieldCheck,
-        title: "Expert Trainers from Armed Forces",
+        title: "Expert Trainers from the Armed Forces",
         titleHi: "सशस्त्र बलों से आए विशेषज्ञ प्रशिक्षक",
     },
 ];

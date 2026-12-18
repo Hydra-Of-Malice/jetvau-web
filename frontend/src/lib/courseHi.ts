@@ -11,10 +11,14 @@ const HI: Record<string, string> = {
 
     // Remote Pilot Certificate (RPC)
     "Remote Pilot Certificate (RPC)": "रिमोट पायलट सर्टिफिकेट (RPC)",
-    "DGCA aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, simulator flying and practical flying at our Jabalpur training center.":
-        "रिमोट पायलट सर्टिफिकेट (RPC) के लिए DGCA के अनुरूप प्रशिक्षण, जो 10 साल तक वैध है। हमारे जबलपुर प्रशिक्षण केंद्र में क्लासरूम थ्योरी, सिमुलेटर फ्लाइंग और प्रैक्टिकल फ्लाइंग।",
+    "DGCA-aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, simulator flying and practical flying at our Jabalpur training center.":
+        "रिमोट पायलट सर्टिफिकेट (RPC) के लिए DGCA के अनुरूप प्रशिक्षण, जो 10 साल तक वैध है। हमारे जबलपुर प्रशिक्षण केंद्र में क्लासरूम थ्योरी, सिम्युलेटर फ्लाइंग और प्रैक्टिकल फ्लाइंग।",
     "DGCA Remote Pilot Certificate, valid for 10 years": "DGCA रिमोट पायलट सर्टिफिकेट, 10 साल तक वैध",
-    "Theory, simulator and practical flying": "थ्योरी, सिमुलेटर और प्रैक्टिकल फ्लाइंग",
+    "Theory, simulator and practical flying": "थ्योरी, सिम्युलेटर और प्रैक्टिकल फ्लाइंग",
+    "DGCA-aligned curriculum": "DGCA के अनुरूप पाठ्यक्रम",
+    // Older wording, kept so the Hindi still shows if the database has not been updated yet
+    "DGCA aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, simulator flying and practical flying at our Jabalpur training center.":
+        "रिमोट पायलट सर्टिफिकेट (RPC) के लिए DGCA के अनुरूप प्रशिक्षण, जो 10 साल तक वैध है। हमारे जबलपुर प्रशिक्षण केंद्र में क्लासरूम थ्योरी, सिम्युलेटर फ्लाइंग और प्रैक्टिकल फ्लाइंग।",
     "DGCA aligned curriculum": "DGCA के अनुरूप पाठ्यक्रम",
 
     // Drone Assembly
@@ -22,7 +26,7 @@ const HI: Record<string, string> = {
     "Learn how drones are built, with practical assembly and setup sessions at our Jabalpur training center.":
         "जानें कि ड्रोन कैसे बनते हैं। हमारे जबलपुर प्रशिक्षण केंद्र में प्रैक्टिकल असेंबली और सेटअप सेशन।",
     "Drone anatomy, electronics and propulsion": "ड्रोन की बनावट, इलेक्ट्रॉनिक्स और प्रोपल्शन",
-    "Mechanical components and integration": "यांत्रिक पुर्ज़े और इंटीग्रेशन",
+    "Mechanical components and integration": "यांत्रिक पुर्जे और इंटीग्रेशन",
     "Hands-on assembly and setup": "प्रैक्टिकल असेंबली और सेटअप",
 
     // Agriculture
@@ -36,6 +40,8 @@ const HI: Record<string, string> = {
 
     // Instructor Viva Guidance Program
     "Instructor Viva Guidance Program": "इंस्ट्रक्टर वाइवा गाइडेंस प्रोग्राम",
+    "Guidance from our instructors to prepare for the viva (oral assessment) at our Jabalpur training center.":
+        "वाइवा (मौखिक मूल्यांकन) की तैयारी के लिए हमारे प्रशिक्षकों का मार्गदर्शन, हमारे जबलपुर प्रशिक्षण केंद्र में।",
     "Guidance from our instructors to prepare for the viva (oral assessment), at our Jabalpur training center.":
         "वाइवा (मौखिक मूल्यांकन) की तैयारी के लिए हमारे प्रशिक्षकों का मार्गदर्शन, हमारे जबलपुर प्रशिक्षण केंद्र में।",
     "Instructor-led viva guidance": "प्रशिक्षकों द्वारा वाइवा गाइडेंस",
@@ -50,6 +56,8 @@ const HI: Record<string, string> = {
 
     // School workshops and lab setup
     "School Workshops and Drone Lab Setup": "स्कूल वर्कशॉप और ड्रोन लैब सेटअप",
+    "Drone workshops for schools and help with setting up a drone lab, from our Jabalpur training center.":
+        "स्कूलों के लिए ड्रोन वर्कशॉप और ड्रोन लैब स्थापित करने में सहायता, हमारे जबलपुर प्रशिक्षण केंद्र की ओर से।",
     "Drone workshops for schools, and help with setting up a drone lab, from our Jabalpur training center.":
         "स्कूलों के लिए ड्रोन वर्कशॉप और ड्रोन लैब स्थापित करने में सहायता, हमारे जबलपुर प्रशिक्षण केंद्र की ओर से।",
     "Drone workshops for schools": "स्कूलों के लिए ड्रोन वर्कशॉप",

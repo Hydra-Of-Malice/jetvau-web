@@ -53,7 +53,7 @@ export function TermsContent() {
                     <h2 className="text-xl font-semibold text-gray-800 mb-3">{tr("4. Cancellation & Refund Policy", "4. रद्दीकरण और रिफंड नीति")}</h2>
                     <p className="text-gray-600 leading-relaxed">
                         {tr(
-                            "Fee once paid will not be refunded, except at the discretion of the management. The candidature will be cancelled, and the fee will not be refunded, in case of misbehavior, absence, or not paying the agreed amount before training begins.",
+                            "A fee once paid will not be refunded, except at the discretion of the management. The candidature will be cancelled, and the fee will not be refunded, in case of misbehavior, absence, or failure to pay the agreed amount before training begins.",
                             "एक बार जमा की गई फीस वापस नहीं की जाएगी, सिवाय प्रबंधन के विवेक पर। दुर्व्यवहार, अनुपस्थिति, या प्रशिक्षण शुरू होने से पहले तय राशि जमा न करने की स्थिति में उम्मीदवारी रद्द कर दी जाएगी और फीस वापस नहीं की जाएगी।"
                         )}
                     </p>
@@ -63,7 +63,7 @@ export function TermsContent() {
                     <h2 className="text-xl font-semibold text-gray-800 mb-3">{tr("5. Code of Conduct", "5. आचार संहिता")}</h2>
                     <p className="text-gray-600 leading-relaxed">
                         {tr(
-                            `All students are expected to maintain professional conduct during training sessions. ${name} reserves the right to dismiss any student who engages in unsafe, disruptive, or inappropriate behavior without refund.`,
+                            `All students are expected to maintain professional conduct during training sessions. ${name} reserves the right to dismiss, without refund, any student who engages in unsafe, disruptive, or inappropriate behavior.`,
                             `सभी छात्रों से प्रशिक्षण सत्रों के दौरान पेशेवर आचरण की अपेक्षा की जाती है। असुरक्षित, बाधा डालने वाला या अनुचित व्यवहार करने वाले किसी भी छात्र को ${name} बिना रिफंड के निकालने का अधिकार रखता है।`
                         )}
                     </p>

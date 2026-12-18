@@ -25,11 +25,11 @@ const COURSES = [
         category: "Certification",
         duration: "5 to 6 days",
         description:
-            "DGCA aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, simulator flying and practical flying at our Jabalpur training center.",
+            "DGCA-aligned training for the Remote Pilot Certificate (RPC), valid for 10 years, with classroom theory, simulator flying and practical flying at our Jabalpur training center.",
         features: [
             "DGCA Remote Pilot Certificate, valid for 10 years",
             "Theory, simulator and practical flying",
-            "DGCA aligned curriculum",
+            "DGCA-aligned curriculum",
         ],
     },
     {
@@ -60,7 +60,7 @@ const COURSES = [
         title: "Instructor Viva Guidance Program",
         category: "Certification",
         description:
-            "Guidance from our instructors to prepare for the viva (oral assessment), at our Jabalpur training center.",
+            "Guidance from our instructors to prepare for the viva (oral assessment) at our Jabalpur training center.",
         features: ["Instructor-led viva guidance", "Preparation with experienced instructors"],
     },
     {
@@ -74,7 +74,7 @@ const COURSES = [
         title: "School Workshops and Drone Lab Setup",
         category: "Specialization",
         description:
-            "Drone workshops for schools, and help with setting up a drone lab, from our Jabalpur training center.",
+            "Drone workshops for schools and help with setting up a drone lab, from our Jabalpur training center.",
         features: ["Drone workshops for schools", "Drone lab setup", "Hands-on sessions for students"],
     },
 ];
