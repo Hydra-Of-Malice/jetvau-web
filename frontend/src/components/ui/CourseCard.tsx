@@ -11,7 +11,7 @@ import { PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI, TERMS_NOTE, TERMS_N
 interface CourseCardProps {
     slug: string;
     title: string;
-    category: string;
+    category?: string; // kept so callers can still pass it, but the card does not show it
     duration: string;
     image: string;
     features: string[];
@@ -19,7 +19,7 @@ interface CourseCardProps {
 }
 
 // Prices are not shown on the site. Visitors are asked to contact admissions for the latest fees.
-export function CourseCard({ slug, title: titleEn, category, duration: durationEn, image, features: featuresEn, isEnrolled }: CourseCardProps) {
+export function CourseCard({ slug, title: titleEn, duration: durationEn, image, features: featuresEn, isEnrolled }: CourseCardProps) {
     const { tr } = useLang();
     // Course text is stored in English. hiCourse gives the Hindi line, or the English one if none exists yet.
     const title = tr(titleEn, hiCourse(titleEn));
@@ -38,17 +38,13 @@ export function CourseCard({ slug, title: titleEn, category, duration: durationE
             )}
 
             <div className="p-6 flex flex-col flex-grow">
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="px-3 py-1 w-fit text-xs font-semibold bg-primary/10 text-primary rounded-full">
-                        {tr(category, hiCourse(category))}
+                {/* The Certification / Specialization tag is not shown. Only the enrolled badge, when sign-in is on. */}
+                {isEnrolled && (
+                    <span className="mb-3 px-3 py-1 w-fit text-xs font-semibold bg-green-600 text-white rounded-full flex items-center gap-1.5">
+                        <CheckCircle size={14} aria-hidden="true" />
+                        {tr("Enrolled", "नामांकित")}
                     </span>
-                    {isEnrolled && (
-                        <span className="px-3 py-1 w-fit text-xs font-semibold bg-green-600 text-white rounded-full flex items-center gap-1.5">
-                            <CheckCircle size={14} aria-hidden="true" />
-                            {tr("Enrolled", "नामांकित")}
-                        </span>
-                    )}
-                </div>
+                )}
                 <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-secondary transition-colors">
                     {title}
                 </h3>

@@ -102,9 +102,6 @@ export default function CourseDetailPage() {
                 <div className="container">
                     <div className="flex flex-col md:flex-row gap-8 items-center justify-between">
                         <div className="flex-1 max-w-3xl">
-                            <span className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary text-sm font-semibold mb-4">
-                                {tr(course.category, hiCourse(course.category))}
-                            </span>
                             <h1 className="text-3xl md:text-5xl font-bold mb-6">{tr(course.title, hiCourse(course.title))}</h1>
                             <p className="text-xl text-slate-300 mb-8 max-w-2xl">{tr(course.description, hiCourse(course.description))}</p>
 
