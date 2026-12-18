@@ -4,7 +4,8 @@ import { useLang } from "@/contexts/LanguageContext";
 
 // Scrolling strip under the hero. Add or remove lines here.
 const ITEMS: { en: string; hi: string }[] = [
-    { en: "Trainers of armed forces personnel", hi: "सशस्त्र बलों को प्रशिक्षित करने वाले प्रशिक्षक" },
+    { en: "EMI options available (Terms and Conditions apply)", hi: "EMI विकल्प उपलब्ध (नियम और शर्तें लागू)" },
+    { en: "Expert Trainers from Armed Forces", hi: "सशस्त्र बलों से आए विशेषज्ञ प्रशिक्षक" },
     { en: "RPC valid for 10 years", hi: "RPC 10 साल तक वैध" },
     { en: "Instructor viva guidance", hi: "प्रशिक्षक द्वारा वाइवा गाइडेंस" },
     { en: "Specialized career guidance sessions", hi: "विशेष करियर गाइडेंस सेशन" },

@@ -1,26 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Languages } from "lucide-react";
-import { NAV_LINKS, COMPANY_INFO } from "@/lib/constants";
+import { Menu, X, User, LogOut, BookOpen, Languages } from "lucide-react";
+import { NAV_LINKS, COMPANY_INFO, ACCOUNTS_ENABLED, WHATSAPP_HREF } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LanguageContext";
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
+    const router = useRouter();
+    const { user, logout, isAuthenticated } = useAuth();
     const { lang, setLang, tr } = useLang();
     const toggleLang = () => setLang(lang === "hi" ? "en" : "hi");
 
-    // Close the mobile menu when the route changes
+    // Close menus when the route changes
     useEffect(() => {
         setIsOpen(false);
+        setMenuOpen(false);
     }, [pathname]);
+
+    // Close the account menu on outside click or Escape
+    useEffect(() => {
+        if (!menuOpen) return;
+        const onClick = (e: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+        };
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setMenuOpen(false);
+        };
+        document.addEventListener("mousedown", onClick);
+        document.addEventListener("keydown", onKey);
+        return () => {
+            document.removeEventListener("mousedown", onClick);
+            document.removeEventListener("keydown", onKey);
+        };
+    }, [menuOpen]);
+
+    const handleLogout = () => {
+        logout();
+        setIsOpen(false);
+        setMenuOpen(false);
+        router.push("/");
+    };
 
     return (
         <nav className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/80 backdrop-blur-md">
@@ -60,9 +91,89 @@ export function Navbar() {
                         {lang === "hi" ? "English" : "हिन्दी"}
                     </button>
 
-                    <Button variant="secondary" size="sm" asChild>
-                        <Link href="/contact">{tr("Enquire now", "पूछताछ करें")}</Link>
-                    </Button>
+                    {!ACCOUNTS_ENABLED ? (
+                        <div className="flex items-center gap-3">
+                            <a
+                                href={WHATSAPP_HREF}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={tr("Chat on WhatsApp", "व्हाट्सऐप पर चैट करें")}
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white hover:brightness-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                            >
+                                <WhatsAppIcon size={20} />
+                            </a>
+                            <Button variant="secondary" size="sm" asChild>
+                                <Link href="/contact">{tr("Get started", "शुरू करें")}</Link>
+                            </Button>
+                        </div>
+                    ) : isAuthenticated ? (
+                        <div className="relative" ref={menuRef}>
+                            <button
+                                type="button"
+                                onClick={() => setMenuOpen((open) => !open)}
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                            >
+                                <div className="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">
+                                    {user?.name?.charAt(0).toUpperCase()}
+                                </div>
+                                <span className="text-sm font-medium text-gray-700 max-w-[100px] truncate">
+                                    {user?.name}
+                                </span>
+                            </button>
+                            {menuOpen && (
+                                <div
+                                    role="menu"
+                                    className="absolute right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50"
+                                >
+                                    <div className="px-4 py-2 border-b border-gray-100 mb-1">
+                                        <p className="text-xs text-gray-500">{tr("Signed in as", "इस खाते से साइन इन")}</p>
+                                        <p className="text-sm font-semibold text-gray-900 truncate">{user?.email}</p>
+                                    </div>
+                                    <Link
+                                        href="/account"
+                                        role="menuitem"
+                                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                    >
+                                        <User size={16} aria-hidden="true" />
+                                        {tr("My account", "मेरा खाता")}
+                                    </Link>
+                                    <Link
+                                        href="/my-courses"
+                                        role="menuitem"
+                                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                    >
+                                        <BookOpen size={16} aria-hidden="true" />
+                                        {tr("My courses", "मेरे कोर्स")}
+                                    </Link>
+                                    <div className="border-t border-gray-100 mt-1 pt-1">
+                                        <button
+                                            type="button"
+                                            role="menuitem"
+                                            onClick={handleLogout}
+                                            className="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 w-full text-left transition-colors"
+                                        >
+                                            <LogOut size={16} aria-hidden="true" />
+                                            {tr("Sign out", "साइन आउट")}
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="flex items-center gap-4">
+                            <Link
+                                href="/login"
+                                className="text-sm font-medium text-gray-600 hover:text-secondary transition-colors"
+                            >
+                                {tr("Sign in", "साइन इन")}
+                            </Link>
+                            <Button variant="secondary" size="sm" asChild>
+                                <Link href="/register">{tr("Get started", "शुरू करें")}</Link>
+                            </Button>
+                        </div>
+                    )}
                 </div>
 
                 {/* Mobile Toggle */}
@@ -114,9 +225,69 @@ export function Navbar() {
                                 {lang === "hi" ? "English" : "हिन्दी"}
                             </button>
 
-                            <Button variant="secondary" className="w-full mt-2" asChild>
-                                <Link href="/contact" onClick={() => setIsOpen(false)}>{tr("Enquire now", "पूछताछ करें")}</Link>
-                            </Button>
+                            {!ACCOUNTS_ENABLED ? (
+                                <div className="flex items-center gap-3 mt-2">
+                                    <a
+                                        href={WHATSAPP_HREF}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={tr("Chat on WhatsApp", "व्हाट्सऐप पर चैट करें")}
+                                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white"
+                                    >
+                                        <WhatsAppIcon size={24} />
+                                    </a>
+                                    <Button variant="secondary" className="w-full" asChild>
+                                        <Link href="/contact" onClick={() => setIsOpen(false)}>{tr("Get started", "शुरू करें")}</Link>
+                                    </Button>
+                                </div>
+                            ) : isAuthenticated ? (
+                                <>
+                                    <Link
+                                        href="/account"
+                                        onClick={() => setIsOpen(false)}
+                                        className="flex items-center gap-2 text-lg font-medium text-gray-600 hover:text-secondary"
+                                    >
+                                        <User size={20} aria-hidden="true" />
+                                        {tr("My account", "मेरा खाता")}
+                                    </Link>
+                                    <Link
+                                        href="/my-courses"
+                                        onClick={() => setIsOpen(false)}
+                                        className="flex items-center gap-2 text-lg font-medium text-gray-600 hover:text-secondary"
+                                    >
+                                        <BookOpen size={20} aria-hidden="true" />
+                                        {tr("My courses", "मेरे कोर्स")}
+                                    </Link>
+                                    <div className="flex flex-col gap-4 mt-4">
+                                        <div className="flex items-center gap-4 px-4 py-4 bg-gray-50 rounded-lg">
+                                            <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">
+                                                {user?.name?.charAt(0).toUpperCase()}
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="font-medium text-sm text-gray-900">{user?.name}</p>
+                                                <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+                                            </div>
+                                        </div>
+                                        <Button
+                                            variant="outline"
+                                            className="w-full flex items-center gap-2 text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+                                            onClick={handleLogout}
+                                        >
+                                            <LogOut size={18} aria-hidden="true" />
+                                            {tr("Sign out", "साइन आउट")}
+                                        </Button>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="flex flex-col gap-4 mt-4">
+                                    <Button variant="secondary" className="w-full" asChild>
+                                        <Link href="/register" onClick={() => setIsOpen(false)}>{tr("Get started", "शुरू करें")}</Link>
+                                    </Button>
+                                    <Button variant="outline" className="w-full" asChild>
+                                        <Link href="/login" onClick={() => setIsOpen(false)}>{tr("Sign in", "साइन इन")}</Link>
+                                    </Button>
+                                </div>
+                            )}
                         </div>
                     </motion.div>
                 )}

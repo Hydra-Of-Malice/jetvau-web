@@ -2,32 +2,7 @@
 
 import { Briefcase } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
-
-// Names, role and experience come from the client's checklist. Add `bio` and `image` when they send them.
-const INSTRUCTORS: {
-    name: string;
-    role: string;
-    roleHi: string;
-    exp: string;
-    expHi: string;
-    bio?: string;
-    bioHi?: string;
-}[] = [
-    {
-        name: "Mr. Phanindra",
-        role: "Instructor",
-        roleHi: "प्रशिक्षक",
-        exp: "12 years in aviation",
-        expHi: "विमानन में 12 वर्ष",
-    },
-    {
-        name: "Mr. Vishal",
-        role: "Instructor",
-        roleHi: "प्रशिक्षक",
-        exp: "12 years in aviation",
-        expHi: "विमानन में 12 वर्ष",
-    },
-];
+import { INSTRUCTORS } from "@/lib/instructors";
 
 export function Instructors({ asPage = false }: { asPage?: boolean }) {
     const { lang, tr } = useLang();
@@ -46,8 +21,8 @@ export function Instructors({ asPage = false }: { asPage?: boolean }) {
                     </Heading>
                     <p className="text-slate-600 max-w-2xl mx-auto">
                         {tr(
-                            "Our training is led by industry experts and leaders, including aeronautical engineers, retired defense personnel and scientists.",
-                            "हमारी ट्रेनिंग इंडस्ट्री के विशेषज्ञों और लीडर्स के नेतृत्व में होती है, जिनमें एयरोनॉटिकल इंजीनियर, रक्षा सेवा से सेवानिवृत्त अधिकारी और वैज्ञानिक शामिल हैं।"
+                            "Our training is led by aviation experts and aeronautical engineers.",
+                            "हमारी ट्रेनिंग विमानन विशेषज्ञों और एयरोनॉटिकल इंजीनियरों के नेतृत्व में होती है।"
                         )}
                     </p>
                 </div>

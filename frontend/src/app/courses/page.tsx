@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { CourseCard } from "@/components/ui/CourseCard";
 import { Loader2 } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
 import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
-import { EMI_NOTE, EMI_NOTE_HI } from "@/lib/constants";
+import { EMI_NOTE, EMI_NOTE_HI, TERMS_NOTE, TERMS_NOTE_HI } from "@/lib/constants";
 
 interface Course {
     _id: string;
@@ -19,7 +21,9 @@ interface Course {
 }
 
 export default function CoursesPage() {
+    const { user, token } = useAuth();
     const { tr } = useLang();
+    const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set());
     const [courses, setCourses] = useState<Course[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -29,6 +33,21 @@ export default function CoursesPage() {
             .catch(console.error)
             .finally(() => setLoading(false));
     }, []);
+
+    useEffect(() => {
+        if (user && token) {
+            apiGet("/payments/my-enrollments", token)
+                .then((data) => {
+                    const paidIds = data.enrollments
+                        ?.filter((e: any) => e.status === "PAID" && e.course)
+                        .map((e: any) => e.course._id) || [];
+                    setEnrolledCourseIds(new Set(paidIds));
+                })
+                .catch(console.error);
+        } else {
+            setEnrolledCourseIds(new Set());
+        }
+    }, [user, token]);
 
     return (
         <div className="min-h-screen bg-slate-50 pt-24 pb-16">
@@ -41,8 +60,11 @@ export default function CoursesPage() {
                             "अपने ड्रोन करियर के लिए सही राह चुनें। चाहे आप प्रमाणित पायलट बनना चाहते हों या विशेष ऑपरेटर, आपके लिए सही कोर्स यहां है।"
                         )}
                     </p>
-                    <p className="mt-3 text-sm font-medium text-secondary">
+                    <p className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full bg-secondary/10 px-4 py-1.5 text-sm font-semibold text-secondary">
                         {tr(`${EMI_NOTE}. Contact us for the latest prices.`, `${EMI_NOTE_HI}। ताज़ा कीमत के लिए हमसे संपर्क करें।`)}
+                        <Link href="/terms" className="font-normal text-slate-500 underline underline-offset-2 hover:text-secondary">
+                            {tr(TERMS_NOTE, TERMS_NOTE_HI)}
+                        </Link>
                     </p>
                 </div>
 
@@ -65,6 +87,7 @@ export default function CoursesPage() {
                                 duration={course.duration}
                                 image={course.image}
                                 features={course.features}
+                                isEnrolled={enrolledCourseIds.has(course._id)}
                             />
                         ))}
                     </div>

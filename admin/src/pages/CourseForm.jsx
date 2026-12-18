@@ -127,9 +127,10 @@ export default function CourseForm() {
         e.preventDefault();
         setError('');
 
-        const price = Number(form.displayPrice);
-        if (!Number.isFinite(price) || price < 1) {
-            setError('Price must be at least ₹1');
+        // A blank fee is allowed while online payment is off. It is stored as 0 and the API refuses to take payment for it.
+        const price = form.displayPrice.trim() === '' ? 0 : Number(form.displayPrice);
+        if (!Number.isFinite(price) || (price !== 0 && price < 1)) {
+            setError('Registration fee must be blank or at least ₹1');
             return;
         }
         const originalPrice = form.originalPrice ? Number(form.originalPrice) : null;
@@ -150,7 +151,7 @@ export default function CourseForm() {
             category: form.category,
             duration: form.duration.trim(),
             price: Math.round(price * 100), // paise, for Razorpay
-            displayPrice: formatPrice(price),
+            displayPrice: price ? formatPrice(price) : 'Contact for latest prices',
             originalPrice: originalPrice !== null ? formatPrice(originalPrice) : '',
             // The API uses the first image as the cover, so it isn't sent twice
             images: form.images,
@@ -249,14 +250,14 @@ export default function CourseForm() {
                         />
                     </div>
                     <div>
-                        <label htmlFor="course-price" className="block text-sm font-medium text-slate-700 mb-1.5">Registration fee (₹) *</label>
+                        <label htmlFor="course-price" className="block text-sm font-medium text-slate-700 mb-1.5">Registration fee (₹)</label>
                         <input
                             id="course-price"
-                            type="number" required min="1" step="0.01" value={form.displayPrice} onChange={(e) => handleChange('displayPrice', e.target.value)}
+                            type="number" min="0" step="0.01" value={form.displayPrice} onChange={(e) => handleChange('displayPrice', e.target.value)}
                             className={inputClass}
                             placeholder="5000"
                         />
-                        <p className="text-xs text-slate-400 mt-1">Charged online when a student registers. The website does not show course prices.</p>
+                        <p className="text-xs text-slate-400 mt-1">Charged online when a student registers. Leave blank while online payment is off. The website does not show course prices.</p>
                     </div>
                     <div>
                         <label htmlFor="course-mrp" className="block text-sm font-medium text-slate-700 mb-1.5">Original price (₹), not shown</label>

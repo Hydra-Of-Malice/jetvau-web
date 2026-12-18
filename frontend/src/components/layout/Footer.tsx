@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS, PHONE_HREF } from "@/lib/constants";
 import { apiGet } from "@/lib/api";
+import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
 
 interface CourseLink {
@@ -21,7 +22,7 @@ export function Footer() {
 
     useEffect(() => {
         apiGet("/courses")
-            .then((data) => setCourses(data.courses || []))
+            .then((data) => setCourses(sortCourses(data.courses || [])))
             .catch(() => { });
     }, []);
 

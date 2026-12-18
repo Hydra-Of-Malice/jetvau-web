@@ -1,0 +1,23 @@
+"use client";
+
+import { useLang } from "@/contexts/LanguageContext";
+
+export function Motto() {
+    const { tr } = useLang();
+
+    return (
+        <section className="py-20 bg-primary text-white">
+            <div className="container max-w-3xl text-center">
+                <p className="text-3xl md:text-5xl font-bold tracking-tight">
+                    Educate <span className="text-secondary">&bull;</span> Explore <span className="text-secondary">&bull;</span> Elevate
+                </p>
+                <p className="mt-8 text-lg md:text-xl text-slate-200 leading-relaxed">
+                    {tr(
+                        "Drone is the next-gen technology of the world. Our professional training strategies have placed our trainees as professional pilots in various projects and Govt contract jobs.",
+                        "ड्रोन दुनिया की अगली पीढ़ी की तकनीक है। हमारी पेशेवर ट्रेनिंग रणनीतियों से हमारे प्रशिक्षु विभिन्न प्रोजेक्ट्स और सरकारी कॉन्ट्रैक्ट की नौकरियों में पेशेवर पायलट के रूप में नियुक्त हुए हैं।"
+                    )}
+                </p>
+            </div>
+        </section>
+    );
+}

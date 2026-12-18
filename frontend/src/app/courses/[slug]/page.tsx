@@ -4,9 +4,11 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { EnrollButton } from "@/components/ui/EnrollButton";
 import { Clock, Tag, MapPin, CheckCircle, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
-import { COMPANY_INFO, PHONE_HREF, WHATSAPP_HREF, PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI } from "@/lib/constants";
+import { ACCOUNTS_ENABLED, COMPANY_INFO, PHONE_HREF, WHATSAPP_HREF, PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI, TERMS_NOTE, TERMS_NOTE_HI } from "@/lib/constants";
 import { useLang } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { apiGet, resolveApiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -27,10 +29,12 @@ interface Course {
 export default function CourseDetailPage() {
     const params = useParams();
     const slug = params.slug as string;
+    const { user, token } = useAuth();
     const { tr } = useLang();
     const [course, setCourse] = useState<Course | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    const [isEnrolled, setIsEnrolled] = useState(false);
     const [currentImageIdx, setCurrentImageIdx] = useState(0);
     const [direction, setDirection] = useState(0);
 
@@ -55,6 +59,19 @@ export default function CourseDetailPage() {
             .finally(() => setLoading(false));
     }, [slug]);
 
+    useEffect(() => {
+        if (course && user && token) {
+            apiGet("/payments/my-enrollments", token)
+                .then((data) => {
+                    const isPaid = data.enrollments?.some((e: any) => e.course?._id === course._id && e.status === "PAID");
+                    setIsEnrolled(isPaid);
+                })
+                .catch(console.error);
+        } else {
+            setIsEnrolled(false);
+        }
+    }, [course, user, token]);
+
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
@@ -74,6 +91,8 @@ export default function CourseDetailPage() {
             </div>
         );
     }
+
+    const registrationFee = `₹${(course.price / 100).toLocaleString("en-IN")}`;
 
     return (
         <div className="min-h-screen bg-slate-50 pb-20">
@@ -211,27 +230,63 @@ export default function CourseDetailPage() {
                     {/* Sidebar */}
                     <div className="lg:col-span-1">
                         <div className="sticky top-24 bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
-                            <h3 className="text-xl font-bold mb-4">{tr("Enquire about this course", "इस कोर्स के बारे में पूछें")}</h3>
-                            <p className="text-sm text-slate-500 mb-4">
-                                {tr(
-                                    "Seats are limited in each batch. Ask our admissions team about upcoming batch dates, fees and registration.",
-                                    "हर बैच में सीटें सीमित हैं। आने वाले बैच की तारीखों, फीस और पंजीकरण के लिए हमारी एडमिशन टीम से पूछें।"
-                                )}
-                            </p>
-                            <p className="text-sm text-slate-600 mb-6">
-                                {tr(`${EMI_NOTE}. ${PRICE_LABEL}.`, `${EMI_NOTE_HI}। ${PRICE_LABEL_HI}।`)}
-                            </p>
-
-                            <div className="space-y-4">
-                                <Button className="w-full" variant="secondary" asChild>
-                                    <Link href="/contact">{tr("Enquire now", "अभी पूछताछ करें")}</Link>
-                                </Button>
-                                <Button variant="outline" className="w-full" asChild>
-                                    <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
-                                        {tr("Chat on WhatsApp", "व्हाट्सऐप पर चैट करें")}
-                                    </a>
-                                </Button>
-                            </div>
+                            {ACCOUNTS_ENABLED ? (
+                                <>
+                                    <h3 className="text-xl font-bold mb-4">{tr("Secure your seat", "अपनी सीट सुरक्षित करें")}</h3>
+                                    <p className="text-sm text-slate-500 mb-4">
+                                        {tr(
+                                            "Seats are limited in each batch. Ask our admissions team about upcoming batch dates.",
+                                            "हर बैच में सीटें सीमित हैं। आने वाले बैच की तारीखों के लिए हमारी एडमिशन टीम से पूछें।"
+                                        )}
+                                    </p>
+                                    <p className="text-sm text-slate-600 mb-6">
+                                        {tr(
+                                            `Pay the ${registrationFee} registration fee online to reserve your seat. The balance is paid as agreed with admissions. ${EMI_NOTE}.`,
+                                            `सीट पक्की करने के लिए ${registrationFee} का पंजीकरण शुल्क ऑनलाइन जमा करें। शेष फीस एडमिशन टीम के साथ तय अनुसार जमा करें। ${EMI_NOTE_HI}।`
+                                        )}
+                                    </p>
+                                    <div className="space-y-4">
+                                        <EnrollButton
+                                            courseId={course._id}
+                                            courseName={course.title}
+                                            registrationFee={registrationFee}
+                                            isEnrolled={isEnrolled}
+                                        />
+                                        <Button variant="outline" className="w-full" asChild>
+                                            <Link href="/contact">
+                                                {tr("Have questions? Contact us", "कोई सवाल है? हमसे संपर्क करें")}
+                                            </Link>
+                                        </Button>
+                                    </div>
+                                </>
+                            ) : (
+                                <>
+                                    <h3 className="text-xl font-bold mb-4">{tr("Enquire about this course", "इस कोर्स के बारे में पूछें")}</h3>
+                                    <p className="text-sm text-slate-500 mb-4">
+                                        {tr(
+                                            "Seats are limited in each batch. Chat with our admissions team on WhatsApp for batch dates, fees and registration.",
+                                            "हर बैच में सीटें सीमित हैं। बैच की तारीखों, फीस और पंजीकरण के लिए हमारी एडमिशन टीम से व्हाट्सऐप पर चैट करें।"
+                                        )}
+                                    </p>
+                                    <p className="text-sm text-slate-600 mb-6">
+                                        <span className="font-semibold text-secondary">{tr(EMI_NOTE, EMI_NOTE_HI)}.</span>{" "}
+                                        {tr(`${PRICE_LABEL}.`, `${PRICE_LABEL_HI}।`)}{" "}
+                                        <Link href="/terms" className="text-slate-500 underline underline-offset-2 hover:text-secondary">
+                                            {tr(TERMS_NOTE, TERMS_NOTE_HI)}.
+                                        </Link>
+                                    </p>
+                                    <div className="space-y-4">
+                                        <Button className="w-full" variant="secondary" asChild>
+                                            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                                                {tr("Chat on WhatsApp", "व्हाट्सऐप पर चैट करें")}
+                                            </a>
+                                        </Button>
+                                        <Button variant="outline" className="w-full" asChild>
+                                            <Link href="/contact">{tr("Send an enquiry", "पूछताछ भेजें")}</Link>
+                                        </Button>
+                                    </div>
+                                </>
+                            )}
 
                             <div className="mt-6 pt-6 border-t border-slate-100">
                                 <h4 className="font-semibold mb-2">{tr("Need help?", "मदद चाहिए?")}</h4>

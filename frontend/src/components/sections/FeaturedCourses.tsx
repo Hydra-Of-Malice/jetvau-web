@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CourseCard } from "@/components/ui/CourseCard";
 import { ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 import { apiGet } from "@/lib/api";
 import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
@@ -20,7 +21,9 @@ interface Course {
 }
 
 export function FeaturedCourses() {
+    const { user, token } = useAuth();
     const { lang, tr } = useLang();
+    const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set());
     const [courses, setCourses] = useState<Course[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -30,6 +33,21 @@ export function FeaturedCourses() {
             .catch(console.error)
             .finally(() => setLoading(false));
     }, []);
+
+    useEffect(() => {
+        if (user && token) {
+            apiGet("/payments/my-enrollments", token)
+                .then((data) => {
+                    const paidIds = data.enrollments
+                        ?.filter((e: any) => e.status === "PAID" && e.course)
+                        .map((e: any) => e.course._id) || [];
+                    setEnrolledCourseIds(new Set(paidIds));
+                })
+                .catch(console.error);
+        } else {
+            setEnrolledCourseIds(new Set());
+        }
+    }, [user, token]);
 
     return (
         <section className="py-20 bg-white">
@@ -78,6 +96,7 @@ export function FeaturedCourses() {
                                         duration={course.duration}
                                         image={course.image}
                                         features={course.features}
+                                        isEnrolled={enrolledCourseIds.has(course._id)}
                                     />
                                 </motion.div>
                             ))}

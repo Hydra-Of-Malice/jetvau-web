@@ -1,7 +1,14 @@
+// Gallery photos. Put the image files in frontend/public/images/gallery/ and add one line each here.
+// While this list is empty the Gallery section and its menu links are hidden.
+export const GALLERY_IMAGES: { src: string; alt: string; altHi: string }[] = [
+    // { src: "/images/gallery/training-1.jpg", alt: "Students at field training", altHi: "फील्ड ट्रेनिंग में छात्र" },
+];
+
 export const NAV_LINKS = [
     { name: "Home", hi: "होम", href: "/" },
     { name: "Courses", hi: "कोर्स", href: "/courses" },
     { name: "About", hi: "हमारे बारे में", href: "/about" },
+    ...(GALLERY_IMAGES.length > 0 ? [{ name: "Gallery", hi: "गैलरी", href: "/#gallery" }] : []),
     { name: "Contact", hi: "संपर्क", href: "/contact" },
 ];
 
@@ -31,6 +38,11 @@ export const COMPANY_INFO = {
     },
 };
 
+// Student accounts, sign-in and online payment are switched off. The site is informational and
+// fees are arranged over WhatsApp. All of that code is still here. To bring it back, set
+// NEXT_PUBLIC_ENABLE_ACCOUNTS=true on the frontend and ENABLE_ACCOUNTS=true on the backend, then redeploy.
+export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true";
+
 export const PHONE_HREF = `tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`;
 export const WHATSAPP_HREF = `https://wa.me/${COMPANY_INFO.whatsapp}`;
 
@@ -41,3 +53,11 @@ export const OFFER_LABEL = "Contact now for latest offers";
 export const OFFER_LABEL_HI = "ताज़ा ऑफ़र के लिए अभी संपर्क करें";
 export const EMI_NOTE = "EMI options available";
 export const EMI_NOTE_HI = "EMI विकल्प उपलब्ध हैं";
+export const TERMS_NOTE = "Terms and Conditions apply";
+export const TERMS_NOTE_HI = "नियम और शर्तें लागू";
+
+// Photos. The site publishes without photos until the company has its own (no photos from other
+// companies). An empty value hides that photo, and nothing shows a placeholder.
+// Put image files in frontend/public/images/ and set the path here, for example "/images/hero-drone.jpg".
+export const HERO_IMAGE = "";
+export const ABOUT_IMAGE = "";

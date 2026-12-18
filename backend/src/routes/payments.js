@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Razorpay = require("razorpay");
 const auth = require("../middleware/auth");
+const accountsEnabled = require("../middleware/accountsEnabled");
 const Course = require("../models/Course");
 const Enrollment = require("../models/Enrollment");
 const User = require("../models/User");
@@ -34,7 +35,7 @@ const signaturesMatch = (expected, received) => {
 };
 
 // POST /api/payments/create-order — User: create Razorpay order
-router.post("/create-order", auth, async (req, res) => {
+router.post("/create-order", accountsEnabled, auth, async (req, res) => {
     try {
         if (!isRazorpayConfigured()) {
             return res.status(503).json({ error: "Payments are not configured" });
@@ -49,6 +50,10 @@ router.post("/create-order", auth, async (req, res) => {
         const course = await Course.findById(courseId);
         if (!course || !course.isActive) {
             return res.status(404).json({ error: "Course not found" });
+        }
+
+        if (!Number.isInteger(course.price) || course.price < 100) {
+            return res.status(400).json({ error: "Online registration is not available for this course yet. Please contact us on WhatsApp." });
         }
 
         const existingEnrollment = await Enrollment.findOne({

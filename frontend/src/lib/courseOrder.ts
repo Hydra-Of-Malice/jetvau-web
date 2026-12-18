@@ -4,7 +4,9 @@ const COURSE_ORDER = [
     "remote-pilot-certificate-rpc",
     "drone-assembly",
     "agriculture-drone-training",
+    "instructor-viva-guidance-program",
     "fpv-drone-training",
+    "school-workshops-and-drone-lab-setup",
 ];
 
 export function sortCourses<T extends { slug: string }>(courses: T[]): T[] {

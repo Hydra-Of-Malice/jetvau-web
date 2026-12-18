@@ -1,37 +1,34 @@
 "use client";
 
-import { ShieldCheck, Award, Users, Briefcase } from "lucide-react";
+import { MapPin, Compass, Utensils, Award, ShieldCheck } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 
-const TRUST_ITEMS = [
+const HIGHLIGHTS = [
     {
-        icon: ShieldCheck,
-        title: "DGCA aligned curriculum",
-        titleHi: "DGCA के अनुरूप पाठ्यक्रम",
-        desc: "Industry-oriented training",
-        descHi: "इंडस्ट्री-उन्मुख प्रशिक्षण",
+        icon: MapPin,
+        title: "Explore tourist places around the RPTO",
+        titleHi: "RPTO के आसपास के पर्यटन स्थल घूमें",
+    },
+    {
+        icon: Compass,
+        title: "Specialised career guidance sessions",
+        titleHi: "विशेष करियर गाइडेंस सेशन",
+    },
+    {
+        icon: Utensils,
+        title: "Food, accommodation and transport available",
+        titleHi: "खाना, रहने की व्यवस्था और परिवहन उपलब्ध",
     },
     {
         icon: Award,
-        title: "Expert instructors",
-        titleHi: "अनुभवी प्रशिक्षक",
-        desc: "Aeronautical engineers, aviation experts",
-        descHi: "एयरोनॉटिकल इंजीनियर, विमानन विशेषज्ञ",
+        title: "Our trainers are aviation experts and aeronautical engineers",
+        titleHi: "हमारे प्रशिक्षक विमानन विशेषज्ञ और एयरोनॉटिकल इंजीनियर हैं",
     },
     {
-        icon: Users,
-        title: "100% safety record",
-        titleHi: "100% सुरक्षा रिकॉर्ड",
-        desc: "Standard operating procedures",
-        descHi: "मानक संचालन प्रक्रियाएं",
+        icon: ShieldCheck,
+        title: "Expert Trainers from Armed Forces",
+        titleHi: "सशस्त्र बलों से आए विशेषज्ञ प्रशिक्षक",
     },
-    {
-        icon: Briefcase,
-        title: "100% placement assistance",
-        titleHi: "100% प्लेसमेंट सहायता",
-        desc: "Industry connections",
-        descHi: "इंडस्ट्री से जुड़ाव",
-    }
 ];
 
 export function TrustBar() {
@@ -40,16 +37,13 @@ export function TrustBar() {
     return (
         <section className="bg-slate-50 border-b border-slate-100 py-12">
             <div className="container">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    {TRUST_ITEMS.map((item) => (
-                        <div key={item.title} className="flex flex-col items-center text-center space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                    {HIGHLIGHTS.map((item) => (
+                        <div key={item.title} className="flex flex-col items-center text-center space-y-3 sm:last:col-span-2 lg:last:col-span-1">
                             <div className="p-3 bg-white rounded-full shadow-sm text-[var(--color-primary)]">
                                 <item.icon size={32} aria-hidden="true" />
                             </div>
-                            <div>
-                                <h3 className="font-bold text-slate-900">{tr(item.title, item.titleHi)}</h3>
-                                <p className="text-sm text-slate-500">{tr(item.desc, item.descHi)}</p>
-                            </div>
+                            <h3 className="font-semibold text-slate-900 text-sm leading-snug max-w-[14rem]">{tr(item.title, item.titleHi)}</h3>
                         </div>
                     ))}
                 </div>

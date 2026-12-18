@@ -1,4 +1,4 @@
-import { COMPANY_INFO, PHONE_HREF } from "@/lib/constants";
+import { ACCOUNTS_ENABLED, COMPANY_INFO, PHONE_HREF } from "@/lib/constants";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -47,11 +47,23 @@ export default function TermsPage() {
                         3. Registration &amp; Payment
                     </h2>
                     <p className="text-gray-600 leading-relaxed">
-                        Course fees and registration are arranged directly with{" "}
-                        {COMPANY_INFO.name} admissions. A seat is confirmed only on receipt
-                        of the agreed fee, and the full course fee is paid as agreed before
-                        training begins. EMI options are available. All fees are in Indian
-                        Rupees (INR).
+                        {ACCOUNTS_ENABLED ? (
+                            <>
+                                A seat is reserved when the registration fee is paid, and
+                                registration is confirmed only on receipt of that fee. The remaining
+                                course fee is paid as agreed with {COMPANY_INFO.name} before training
+                                begins. EMI options are available. All fees are in Indian Rupees
+                                (INR). Online payments are processed by Razorpay.
+                            </>
+                        ) : (
+                            <>
+                                Course fees and registration are arranged directly with{" "}
+                                {COMPANY_INFO.name} admissions. A seat is confirmed only on receipt
+                                of the agreed fee, and the full course fee is paid as agreed before
+                                training begins. EMI options are available. All fees are in Indian
+                                Rupees (INR).
+                            </>
+                        )}
                     </p>
                 </section>
 

@@ -1,6 +1,7 @@
 const express = require("express");
 const User = require("../models/User");
 const auth = require("../middleware/auth");
+const accountsEnabled = require("../middleware/accountsEnabled");
 const { isNonEmptyString, isValidEmail, handleMongooseError } = require("../utils/validation");
 const { signToken, publicUser } = require("../utils/tokens");
 
@@ -9,7 +10,7 @@ const router = express.Router();
 const PHONE_REGEX = /^\d{10}$/;
 
 // POST /api/auth/register
-router.post("/register", async (req, res) => {
+router.post("/register", accountsEnabled, async (req, res) => {
     try {
         const { name, email, phone, password } = req.body || {};
 

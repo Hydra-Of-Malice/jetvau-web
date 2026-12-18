@@ -4,8 +4,10 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
+import { AuthProvider } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { SITE_URL } from "@/lib/constants";
+import { ACCOUNTS_ENABLED, SITE_URL } from "@/lib/constants";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,13 +65,17 @@ export default function RootLayout({
         className={`${inter.variable} ${notoDevanagari.variable} font-sans antialiased min-h-screen flex flex-col`}
       >
         <LanguageProvider>
+          <AuthProvider>
             <Navbar />
             <main className="flex-grow">
               {children}
             </main>
             <FloatingContact />
             <Footer />
+          </AuthProvider>
         </LanguageProvider>
+        {/* Razorpay checkout is only needed when someone enrolls, so it loads after the page is interactive */}
+        {ACCOUNTS_ENABLED && <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

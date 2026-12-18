@@ -34,7 +34,8 @@ const courseSchema = new mongoose.Schema(
         price: {
             type: Number,
             required: [true, "Price is required (in paise)"],
-            min: [100, "Price must be at least ₹1"],
+            // 0 means no online registration fee is set yet. The payments route refuses to take payment for it.
+            min: [0, "Price cannot be negative"],
             validate: {
                 validator: Number.isInteger,
                 message: "Price must be a whole number of paise",

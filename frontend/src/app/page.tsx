@@ -1,10 +1,11 @@
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
-import { FeaturedCourses } from "@/components/sections/FeaturedCourses";
-import { WhyUs } from "@/components/sections/WhyUs";
 import { InstructorTicker } from "@/components/sections/InstructorTicker";
-import { Offerings } from "@/components/sections/Offerings";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { Programs } from "@/components/sections/Programs";
+import { OtherServices } from "@/components/sections/OtherServices";
+import { Motto } from "@/components/sections/Motto";
+import { Gallery } from "@/components/sections/Gallery";
+import { Location } from "@/components/sections/Location";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export default function Home() {
@@ -13,10 +14,11 @@ export default function Home() {
       <Hero />
       <TrustBar />
       <InstructorTicker />
-      <FeaturedCourses />
-      <Offerings />
-      <WhyUs />
-      <Testimonials />
+      <Programs />
+      <OtherServices />
+      <Motto />
+      <Gallery />
+      <Location />
       <FinalCTA />
     </div>
   );
