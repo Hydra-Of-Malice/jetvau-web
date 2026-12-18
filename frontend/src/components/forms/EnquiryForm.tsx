@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { apiGet, apiPost } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/contexts/LanguageContext";
+import { hiCourse } from "@/lib/courseHi";
 
 type FormData = {
     name: string;
@@ -154,7 +155,7 @@ export function EnquiryForm({ className }: { className?: string }) {
                 >
                     <option value="">{tr("Choose a course", "कोर्स चुनें")}</option>
                     {courses.map((c) => (
-                        <option key={c._id} value={c.title}>{c.title}</option>
+                        <option key={c._id} value={c.title}>{tr(c.title, hiCourse(c.title))}</option>
                     ))}
                     <option value="Not sure yet">{tr("Not sure yet", "अभी तय नहीं")}</option>
                 </select>

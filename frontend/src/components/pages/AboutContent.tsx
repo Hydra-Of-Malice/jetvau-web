@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Target, Award } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { ABOUT_IMAGE } from "@/lib/constants";
-import { INSTRUCTORS } from "@/lib/instructors";
 
 export function AboutContent() {
     const { tr } = useLang();
@@ -96,21 +94,6 @@ export function AboutContent() {
                             <p className="text-slate-600">{tr("To execute.", "अमल में लाना।")}</p>
                         </div>
                     </div>
-                </div>
-
-                {/* Instructors: kept low-key on purpose, listed here and on the Instructors page */}
-                <div className="mt-16 border-t border-slate-100 pt-8 text-center">
-                    <h2 className="text-lg font-semibold text-slate-700 mb-3">{tr("Instructors", "प्रशिक्षक")}</h2>
-                    <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1 text-slate-600">
-                        {INSTRUCTORS.map((inst) => (
-                            <li key={inst.name}>
-                                {inst.name}, <span className="text-slate-500">{tr(inst.role, inst.roleHi)}</span>
-                            </li>
-                        ))}
-                    </ul>
-                    <Link href="/instructors" className="mt-3 inline-block text-sm text-slate-500 underline underline-offset-2 hover:text-secondary">
-                        {tr("More about our instructors", "हमारे प्रशिक्षकों के बारे में और जानें")}
-                    </Link>
                 </div>
             </div>
         </div>

@@ -5,6 +5,7 @@ import { Clock, Tag, CheckCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { resolveApiUrl } from "@/lib/api";
 import { useLang } from "@/contexts/LanguageContext";
+import { hiCourse } from "@/lib/courseHi";
 import { PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI, TERMS_NOTE, TERMS_NOTE_HI } from "@/lib/constants";
 
 interface CourseCardProps {
@@ -17,14 +18,13 @@ interface CourseCardProps {
     isEnrolled?: boolean;
 }
 
-const CATEGORY_HI: Record<string, string> = {
-    Certification: "सर्टिफिकेशन",
-    Specialization: "स्पेशलाइज़ेशन",
-};
-
 // Prices are not shown on the site. Visitors are asked to contact admissions for the latest fees.
-export function CourseCard({ slug, title, category, duration, image, features, isEnrolled }: CourseCardProps) {
+export function CourseCard({ slug, title: titleEn, category, duration: durationEn, image, features: featuresEn, isEnrolled }: CourseCardProps) {
     const { tr } = useLang();
+    // Course text is stored in English. hiCourse gives the Hindi line, or the English one if none exists yet.
+    const title = tr(titleEn, hiCourse(titleEn));
+    const duration = durationEn ? tr(durationEn, hiCourse(durationEn)) : "";
+    const features = featuresEn.map((f) => tr(f, hiCourse(f)));
 
     return (
         <div className="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full">
@@ -40,7 +40,7 @@ export function CourseCard({ slug, title, category, duration, image, features, i
             <div className="p-6 flex flex-col flex-grow">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span className="px-3 py-1 w-fit text-xs font-semibold bg-primary/10 text-primary rounded-full">
-                        {tr(category, CATEGORY_HI[category] || category)}
+                        {tr(category, hiCourse(category))}
                     </span>
                     {isEnrolled && (
                         <span className="px-3 py-1 w-fit text-xs font-semibold bg-green-600 text-white rounded-full flex items-center gap-1.5">

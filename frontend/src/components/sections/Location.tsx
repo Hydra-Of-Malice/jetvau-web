@@ -18,7 +18,7 @@ export function Location() {
                         </h2>
                         <div className="flex items-start gap-3 text-slate-700">
                             <MapPin className="text-secondary shrink-0 mt-1" size={22} aria-hidden="true" />
-                            <p>{COMPANY_INFO.address || COMPANY_INFO.location}</p>
+                            <p>{COMPANY_INFO.address || tr(COMPANY_INFO.location, COMPANY_INFO.locationHi)}</p>
                         </div>
                         <div className="flex items-start gap-3 text-slate-700">
                             <Wifi className="text-secondary shrink-0 mt-1" size={22} aria-hidden="true" />
@@ -31,16 +31,23 @@ export function Location() {
                         </Button>
                     </div>
 
-                    <div className="h-80 rounded-2xl overflow-hidden bg-slate-200">
+                    {/* The link sits over the map, so a click anywhere on it opens the Google Maps listing */}
+                    <div className="relative h-80 rounded-2xl overflow-hidden bg-slate-200">
                         <iframe
                             src={COMPANY_INFO.mapsEmbedUrl}
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}
-                            allowFullScreen
                             title={tr("Map showing JetVau Aerospace in Jabalpur", "जबलपुर में JetVau Aerospace का नक्शा")}
                             loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                        />
+                        <a
+                            href={COMPANY_INFO.mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={tr("Open the JetVau Aerospace listing in Google Maps", "गूगल मैप्स में JetVau Aerospace की लिस्टिंग खोलें")}
+                            className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary focus-visible:ring-inset"
                         />
                     </div>
                 </div>

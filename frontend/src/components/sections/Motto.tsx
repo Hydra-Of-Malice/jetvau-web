@@ -9,7 +9,7 @@ export function Motto() {
         <section className="py-20 bg-primary text-white">
             <div className="container max-w-3xl text-center">
                 <p className="text-3xl md:text-5xl font-bold tracking-tight">
-                    Educate <span className="text-secondary">&bull;</span> Explore <span className="text-secondary">&bull;</span> Elevate
+                    {tr("Educate", "शिक्षित करें")} <span className="text-secondary">&bull;</span> {tr("Explore", "खोजें")} <span className="text-secondary">&bull;</span> {tr("Elevate", "आगे बढ़ें")}
                 </p>
                 <p className="mt-8 text-lg md:text-xl text-slate-200 leading-relaxed">
                     {tr(

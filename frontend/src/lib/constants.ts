@@ -18,6 +18,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://jetvau.com
 export const COMPANY_INFO = {
     name: "JetVau Aerospace",
     location: "Jabalpur, Madhya Pradesh",
+    locationHi: "जबलपुर, मध्य प्रदेश",
     // Street address was not supplied yet. Add it here and it shows on the contact page.
     address: "",
     phone: "+91 83413 41245",
@@ -29,7 +30,9 @@ export const COMPANY_INFO = {
     hoursHi: "सोमवार से रविवार: सुबह 9:00 से शाम 6:00 बजे तक",
     mapsUrl:
         "https://www.google.com/maps/place/Jetvau+Aerospace+Pvt+Ltd/@23.4628457,79.8061835,16.75z/data=!4m6!3m5!1s0x39819559ca15741b:0xfa8fa0dfe48ce1c7!8m2!3d23.4631155!4d79.8087219!16s%2Fg%2F11_0r0tx0g",
-    mapsEmbedUrl: "https://maps.google.com/maps?q=23.4631155,79.8087219&z=16&output=embed",
+    // Embed code of the Google Maps listing "Jetvau Aerospace Pvt Ltd"
+    mapsEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.6841587148797!2d79.80614697483105!3d23.463115478867586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39819559ca15741b%3A0xfa8fa0dfe48ce1c7!2sJetvau%20Aerospace%20Pvt%20Ltd!5e1!3m2!1sen!2sus!4v1797618028449!5m2!1sen!2sus",
     // Social links were not supplied yet. An empty value hides that icon in the footer.
     socials: {
         instagram: "",

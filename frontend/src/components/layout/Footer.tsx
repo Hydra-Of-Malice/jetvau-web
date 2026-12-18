@@ -8,6 +8,7 @@ import { COMPANY_INFO, NAV_LINKS, PHONE_HREF } from "@/lib/constants";
 import { apiGet } from "@/lib/api";
 import { sortCourses } from "@/lib/courseOrder";
 import { useLang } from "@/contexts/LanguageContext";
+import { hiCourse } from "@/lib/courseHi";
 
 interface CourseLink {
     _id: string;
@@ -87,7 +88,7 @@ export function Footer() {
                                 courses.map((course) => (
                                     <li key={course._id}>
                                         <Link href={`/courses/${course.slug}`} className="text-sm hover:text-secondary transition-colors">
-                                            {course.title}
+                                            {tr(course.title, hiCourse(course.title))}
                                         </Link>
                                     </li>
                                 ))
@@ -107,7 +108,7 @@ export function Footer() {
                         <ul className="space-y-4">
                             <li className="flex items-start gap-3">
                                 <MapPin size={20} className="text-secondary shrink-0 mt-1" />
-                                <span className="text-sm">{COMPANY_INFO.location}</span>
+                                <span className="text-sm">{tr(COMPANY_INFO.location, COMPANY_INFO.locationHi)}</span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Phone size={20} className="text-secondary shrink-0" />

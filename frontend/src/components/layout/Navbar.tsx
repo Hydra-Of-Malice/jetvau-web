@@ -84,7 +84,7 @@ export function Navbar() {
                     <button
                         type="button"
                         onClick={toggleLang}
-                        aria-label={lang === "hi" ? "Switch to English" : "हिन्दी में देखें"}
+                        aria-label={lang === "hi" ? "अंग्रेज़ी में देखें" : "हिन्दी में देखें"}
                         className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     >
                         <Languages size={16} aria-hidden="true" />
@@ -181,7 +181,7 @@ export function Navbar() {
                     type="button"
                     className="md:hidden p-2 text-gray-600"
                     onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-label={isOpen ? tr("Close menu", "मेन्यू बंद करें") : tr("Open menu", "मेन्यू खोलें")}
                     aria-expanded={isOpen}
                     aria-controls="mobile-menu"
                 >

@@ -35,11 +35,11 @@ export function Instructors({ asPage = false }: { asPage?: boolean }) {
                                 className="w-32 h-32 rounded-full bg-primary text-white shrink-0 border-4 border-white shadow-md flex items-center justify-center text-3xl font-semibold"
                                 aria-hidden="true"
                             >
-                                {inst.name.replace(/^(Capt|Mr|Dr|Ms|Mrs)\.?\s*/i, "").split(" ").map((part) => part[0]).join("").slice(0, 2)}
+                                {Array.from(tr(inst.name, inst.nameHi).replace(/^(Capt|Mr|Dr|Ms|Mrs|श्री|डॉ\.?)\.?\s*/i, "").trim())[0]}
                             </div>
 
                             <div className="text-center md:text-left">
-                                <h3 className="text-xl font-bold text-slate-900">{inst.name}</h3>
+                                <h3 className="text-xl font-bold text-slate-900">{tr(inst.name, inst.nameHi)}</h3>
                                 <div className="text-secondary font-medium mb-2">{tr(inst.role, inst.roleHi)}</div>
                                 {inst.bio && (
                                     <p className="text-sm text-slate-600 mb-4 leading-relaxed">{tr(inst.bio, inst.bioHi || inst.bio)}</p>

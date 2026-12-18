@@ -28,7 +28,7 @@ export function ContactContent() {
                                     <h3 className="font-semibold text-slate-900">{tr("Address", "पता")}</h3>
                                     <p className="text-slate-600 leading-relaxed">
                                         {COMPANY_INFO.address && <>{COMPANY_INFO.address} <br /></>}
-                                        {COMPANY_INFO.location}
+                                        {tr(COMPANY_INFO.location, COMPANY_INFO.locationHi)}
                                     </p>
                                     <a
                                         href={COMPANY_INFO.mapsUrl}
@@ -36,7 +36,7 @@ export function ContactContent() {
                                         rel="noopener noreferrer"
                                         className="text-sm font-medium text-secondary hover:underline"
                                     >
-                                        {tr("View on Google Maps", "Google Maps पर देखें")}
+                                        {tr("View on Google Maps", "गूगल मैप्स पर देखें")}
                                     </a>
                                 </div>
                             </div>
@@ -84,17 +84,23 @@ export function ContactContent() {
                         </div>
 
                         {/* Map */}
-                        <div className="bg-slate-200 h-64 rounded-2xl overflow-hidden flex items-center justify-center text-slate-500">
+                        <div className="relative bg-slate-200 h-64 rounded-2xl overflow-hidden">
                             <iframe
                                 src={COMPANY_INFO.mapsEmbedUrl}
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}
-                                allowFullScreen
                                 title={tr("Map showing JetVau Aerospace in Jabalpur", "जबलपुर में JetVau Aerospace का नक्शा")}
                                 loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
+                                referrerPolicy="strict-origin-when-cross-origin"
                             ></iframe>
+                            <a
+                                href={COMPANY_INFO.mapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={tr("Open the JetVau Aerospace listing in Google Maps", "गूगल मैप्स में JetVau Aerospace की लिस्टिंग खोलें")}
+                                className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary focus-visible:ring-inset"
+                            />
                         </div>
                     </div>
 

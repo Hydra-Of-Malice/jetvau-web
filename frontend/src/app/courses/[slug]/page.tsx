@@ -8,6 +8,7 @@ import { EnrollButton } from "@/components/ui/EnrollButton";
 import { Clock, Tag, MapPin, CheckCircle, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { ACCOUNTS_ENABLED, COMPANY_INFO, PHONE_HREF, WHATSAPP_HREF, PRICE_LABEL, PRICE_LABEL_HI, EMI_NOTE, EMI_NOTE_HI, TERMS_NOTE, TERMS_NOTE_HI } from "@/lib/constants";
 import { useLang } from "@/contexts/LanguageContext";
+import { hiCourse } from "@/lib/courseHi";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiGet, resolveApiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
@@ -102,16 +103,16 @@ export default function CourseDetailPage() {
                     <div className="flex flex-col md:flex-row gap-8 items-center justify-between">
                         <div className="flex-1 max-w-3xl">
                             <span className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary text-sm font-semibold mb-4">
-                                {course.category}
+                                {tr(course.category, hiCourse(course.category))}
                             </span>
-                            <h1 className="text-3xl md:text-5xl font-bold mb-6">{course.title}</h1>
-                            <p className="text-xl text-slate-300 mb-8 max-w-2xl">{course.description}</p>
+                            <h1 className="text-3xl md:text-5xl font-bold mb-6">{tr(course.title, hiCourse(course.title))}</h1>
+                            <p className="text-xl text-slate-300 mb-8 max-w-2xl">{tr(course.description, hiCourse(course.description))}</p>
 
                             <div className="flex flex-wrap gap-6 text-sm font-medium text-slate-400">
                                 {course.duration && (
                                     <div className="flex items-center gap-2">
                                         <Clock size={20} className="text-secondary" aria-hidden="true" />
-                                        <span>{course.duration}</span>
+                                        <span>{tr(course.duration, hiCourse(course.duration))}</span>
                                     </div>
                                 )}
                                 <div className="flex items-center gap-2">
@@ -203,7 +204,7 @@ export default function CourseDetailPage() {
                                 {course.features.map((feat, idx) => (
                                     <li key={idx} className="flex items-start gap-3">
                                         <CheckCircle className="text-secondary shrink-0 mt-1" size={20} aria-hidden="true" />
-                                        <span className="text-slate-700">{feat}</span>
+                                        <span className="text-slate-700">{tr(feat, hiCourse(feat))}</span>
                                     </li>
                                 ))}
                             </ul>
